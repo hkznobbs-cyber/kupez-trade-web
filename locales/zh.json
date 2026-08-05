@@ -1,0 +1,293 @@
+{
+  "metadata": {
+    "title": "库佩兹商贸 Kupez Trade | 中俄 B2B 跨境贸易",
+    "description": "集中国市场咨询、国际运输报关、EAC认证与俄罗斯本土公对公合规交易于一体的综合服务平台。"
+  },
+  "nav": {
+    "home": "首页",
+    "services": "服务",
+    "categories": "品类",
+    "compliance": "合规背书",
+    "contact": "联系我们"
+  },
+  "hero": {
+    "eyebrow": "库佩兹商贸 · 中俄跨境",
+    "title": "让中国制造触手可及",
+    "subtitle": "为企业优化中国供应链",
+    "cta": "联系我们",
+    "ctaSecondary": "获取合规方案"
+  },
+  "capabilities": {
+    "title": "四大核心能力",
+    "subtitle": "从市场分析到俄罗斯合法 VAT 结算 — 全链条覆盖",
+    "items": {
+      "consulting": {
+        "title": "市场咨询与选品",
+        "description": "中国市场深度分析、供应商验厂、针对俄罗斯销售渠道的精准选品。"
+      },
+      "logistics": {
+        "title": "跨境物流",
+        "description": "多式联运、货物保险、时效管控及 DDP 门到门履约。"
+      },
+      "customs": {
+        "title": "中俄双向清关 / EAC",
+        "description": "双向报关、EAC/OTTS 认证，全面满足欧亚经济联盟合规要求。"
+      },
+      "settlement": {
+        "title": "俄罗斯公对公结算",
+        "description": "通过俄罗斯 OOO 公司结算，开具 NDS 增值税发票，合法收汇。"
+      }
+    }
+  },
+  "categoriesHome": {
+    "title": "代表性品类",
+    "subtitle": "认证齐全、DDP 履约",
+    "viewAll": "查看全部品类",
+    "items": {
+      "automobiles": {
+        "title": "汽车",
+        "description": "中国新车及商用车，全套 OTTS 文件与合规进口。"
+      },
+      "autoParts": {
+        "title": "汽配",
+        "description": "OEM 及 aftermarket 零部件，EAC 标识与溯源。"
+      },
+      "hvac": {
+        "title": "HVAC / 空调设备",
+        "description": "工业及家用暖通空调、冷水机组、VRF 系统，EAC 认证。"
+      }
+    }
+  },
+  "whyChooseUs": {
+    "title": "为什么选择库佩兹",
+    "subtitle": "传统非合规贸易 vs 库佩兹全流程合规保障",
+    "traditional": {
+      "title": "传统非合规模式",
+      "items": {
+        "0": "通过不透明渠道付款，无 VAT 发票",
+        "1": "海关拒收与罚款风险",
+        "2": "缺乏法律保障与合同保护",
+        "3": "无法合法入账抵扣"
+      }
+    },
+    "kupez": {
+      "title": "库佩兹 — 全流程合规",
+      "items": {
+        "0": "俄罗斯 OOO 开具 NDS/VAT 增值税发票",
+        "1": "EAC / OTTS 及完整海关单证",
+        "2": "公对公 B2B 合同与法律保护",
+        "3": "透明链路：中国 → 清关 → 仓储 → 结算"
+      }
+    }
+  },
+  "contactSection": {
+    "title": "提交询盘",
+    "subtitle": "描述您的需求 — 24 小时内提供定制合规方案"
+  },
+  "servicesPage": {
+    "title": "服务详情",
+    "subtitle": "中俄 B2B 供应链一站式配套服务",
+    "items": {
+      "consulting": {
+        "title": "市场咨询与选品",
+        "description": "深度中国市场分析、工厂审计、供应商谈判，为您在俄罗斯的业务定制最优产品规格。",
+        "features": {
+          "0": "供应商尽职调查与资质核验",
+          "1": "价格与 MOQ 对比分析",
+          "2": "技术规格书与需求文档编制",
+          "3": "样品及试单全程跟进"
+        }
+      },
+      "logistics": {
+        "title": "国际供应链与运输",
+        "description": "国际物流全链路管理：海运、铁路、陆运，全程可视化追踪。",
+        "features": {
+          "0": "FOB / CIF / DDP 灵活贸易术语",
+          "1": "中国端集货与仓储管理",
+          "2": "货物保险与包装检验",
+          "3": "配送至俄罗斯客户仓库"
+        }
+      },
+      "customs": {
+        "title": "中俄双向正规清关",
+        "description": "双向报关服务：HS 编码归类、EAC 及 OTTS 车辆认证。",
+        "features": {
+          "0": "关税测算与完税价格优化",
+          "1": "欧亚经济联盟许可文件办理",
+          "2": "EAC / OTTS / 符合性声明",
+          "3": "海关现场代理与协调"
+        }
+      },
+      "settlement": {
+        "title": "俄罗斯 OOO 公对公结算",
+        "description": "通过「库佩兹商贸」俄罗斯 OOO 法人实体结算，提供完整财税凭证。",
+        "features": {
+          "0": "俄罗斯 OOO 与贵司 B2B 合同",
+          "1": "NDS 增值税发票（20%）可抵扣",
+          "2": "合法外汇管制与 SWIFT 转账",
+          "3": "验收单、发货单及完整单据流"
+        }
+      }
+    }
+  },
+  "categoriesPage": {
+    "title": "产品品类",
+    "subtitle": "认证齐全，单证完备",
+    "certification": "认证状态",
+    "specs": "产品规格",
+    "inquire": "单品询盘",
+    "downloadSpec": "下载规格书",
+    "filterAll": "全部",
+    "items": {
+      "automobiles": {
+        "title": "汽车",
+        "description": "中国品牌新车及商用车，完整海关与认证文件包。",
+        "certStatus": "OTTS / EAC — 全套办理",
+        "specs": {
+          "0": "乘用车及 LCV（EV、燃油、混动）",
+          "1": "商用车及特种车辆",
+          "2": "OTTS、SBKTS、报关单全套",
+          "3": "DDP 配送至指定区域"
+        }
+      },
+      "autoParts": {
+        "title": "汽配",
+        "description": "OEM 及 aftermarket 配件，EAC 标识，完整溯源。",
+        "certStatus": "EAC — 符合性声明 / 证书",
+        "specs": {
+          "0": "发动机、变速箱、悬挂系统",
+          "1": "车身件及灯具",
+          "2": "滤芯及消耗品",
+          "3": "集货与仓库质检"
+        }
+      },
+      "hvac": {
+        "title": "HVAC / 空调设备",
+        "description": "工业及家用空调、冷水机组、VRF/VRV，EAC 强制认证。",
+        "certStatus": "EAC — HVAC 强制认证",
+        "specs": {
+          "0": "VRF/VRV 系统及分体机",
+          "1": "工业冷水机组及屋顶机",
+          "2": "配件及 BMS 控制器",
+          "3": "安装调试技术支持"
+        }
+      }
+    }
+  },
+  "compliancePage": {
+    "title": "合规背书",
+    "subtitle": "透明法律架构，保障 B2B 交易安全",
+    "ooo": {
+      "title": "俄罗斯 OOO 本土公司架构",
+      "description": "「库佩兹商贸」OOO 为俄罗斯注册法人，作为进口商及 B2B 合同签约方。",
+      "points": {
+        "0": "EGRUL 公开注册 — 法律透明可查",
+        "1": "俄罗斯银行对公账户，合规外汇管理",
+        "2": "进口业务所需许可与资质",
+        "3": "专业会计与税务申报"
+      }
+    },
+    "eac": {
+      "title": "EAC 认证合规流程",
+      "description": "按欧亚经济联盟要求，逐步完成产品符合性文件。",
+      "steps": {
+        "0": "产品分类与认证方案确定",
+        "1": "抽样与实验室检测",
+        "2": "EAC 符合性声明 / 证书签发",
+        "3": "产品标识与注册备案"
+      }
+    },
+    "nds": {
+      "title": "NDS 发票合规逻辑",
+      "description": "合法税务链路，支持贵司在俄罗斯完整入账抵扣。",
+      "points": {
+        "0": "贵司与俄罗斯 OOO 公对公 B2B 合同",
+        "1": "NDS 增值税发票 20% — 可进项抵扣",
+        "2": "发货单（TORG-12）及验收单",
+        "3": "全链路可追溯：合同 → 付款 → 清关 → 交付"
+      }
+    },
+    "flow": {
+      "eyebrow": "全链条",
+      "steps": {
+        "china": "中国",
+        "eac": "EAC / OTTS",
+        "customs": "清关",
+        "b2b": "OOO 公对公",
+        "nds": "NDS 发票"
+      }
+    }
+  },
+  "contactPage": {
+    "title": "联系我们",
+    "subtitle": "中俄双端服务 — 选择您偏好的沟通方式",
+    "telegram": {
+      "label": "Telegram",
+      "value": "@kjim2036",
+      "action": "Telegram 联系"
+    },
+    "email": {
+      "label": "Email",
+      "value": "hkznobbs@gmail.com",
+      "action": "发送邮件"
+    },
+    "offices": {
+      "title": "办公地址",
+      "china": {
+        "label": "中国（运营中心）",
+        "address": "广东省 — 详情咨询获取"
+      },
+      "russia": {
+        "label": "俄罗斯（法人实体）",
+        "address": "莫斯科 / 区域 — 详情咨询获取"
+      }
+    },
+    "formTitle": "询盘表单",
+    "formSubtitle": "填写表单 — 24 小时内回复"
+  },
+  "form": {
+    "name": "姓名 / 公司",
+    "namePlaceholder": "XX 有限公司 或 张先生",
+    "email": "Email",
+    "emailPlaceholder": "your@company.com",
+    "phone": "电话 / Telegram",
+    "phonePlaceholder": "+86 / +7 ...",
+    "category": "感兴趣品类",
+    "categoryPlaceholder": "请选择品类",
+    "categories": {
+      "automobiles": "汽车",
+      "autoParts": "汽配",
+      "hvac": "HVAC 设备",
+      "services": "服务 / 咨询",
+      "other": "其他"
+    },
+    "message": "留言",
+    "messagePlaceholder": "请描述需求、数量、交期...",
+    "submit": "提交询盘",
+    "submitting": "提交中...",
+    "success": "提交成功！我们将尽快与您联系。",
+    "errors": {
+      "nameRequired": "请填写姓名或公司名称",
+      "emailInvalid": "请输入有效邮箱",
+      "messageRequired": "请描述您的需求",
+      "categoryRequired": "请选择品类"
+    }
+  },
+  "footer": {
+    "company": "库佩兹商贸 / Kupez Trade",
+    "tagline": "让中国制造触手可及",
+    "rights": "版权所有",
+    "contact": "联系方式",
+    "quickLinks": "快速导航"
+  },
+  "floatingCta": {
+    "telegram": "Telegram",
+    "email": "邮箱",
+    "copied": "已复制！"
+  },
+  "common": {
+    "learnMore": "了解更多",
+    "contactUs": "联系我们",
+    "getQuote": "获取报价"
+  }
+}
