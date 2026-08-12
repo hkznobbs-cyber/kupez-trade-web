@@ -32,7 +32,7 @@ export function SectionHeading({
       <h2
         className={cn(
           "text-2xl font-bold tracking-tight md:text-3xl",
-          dark ? "text-white" : "text-navy-deep"
+          dark ? "text-slate-50" : "text-studio-ink"
         )}
       >
         {title}

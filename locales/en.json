@@ -1,249 +1,344 @@
 {
   "metadata": {
-    "title": "Kupez Trade | China–Russia B2B Cross-Border Platform",
-    "description": "End-to-end B2B services: China market consulting, international logistics, customs clearance, EAC certification, and compliant Russia B2B settlement."
+    "title": "Kupez Trade — China Market Advisory & Supply Chain Agency",
+    "description": "China market consulting, supplier factory audits, Russia OOO B2B settlement with 20% NDS invoices, EAC and OTTS compliant customs, and end-to-end logistics."
+  },
+  "brand": {
+    "primary": "Kupez",
+    "secondary": "Trade",
+    "legalName": "Kupez Trade"
   },
   "nav": {
     "home": "Home",
     "services": "Services",
-    "categories": "Categories",
     "compliance": "Compliance",
     "contact": "Contact"
   },
   "hero": {
-    "eyebrow": "Kupez Trade · China — Russia",
-    "title": "Making China Accessible to Everyone",
-    "subtitle": "Optimizing China for Your Business",
-    "cta": "Contact Us",
-    "ctaSecondary": "Get Compliance Plan"
+    "eyebrow": "Kupez Trade",
+    "title": "Making China accessible for every business",
+    "subtitle": "Optimizing China for your business",
+    "description": "We help businesses find reliable factories in China, verify suppliers, arrange compliant imports, and process white-label payments.",
+    "cta": "Free consultation",
+    "explore": "See how we protect your supply chain",
+    "signals": {
+      "audit": "Supplier verification",
+      "customs": "Compliant customs",
+      "nds": "20% VAT deductible"
+    }
   },
-  "capabilities": {
-    "title": "Four Core Capabilities",
-    "subtitle": "Full cycle — from market analysis to legal VAT settlement in Russia",
-    "items": {
-      "consulting": {
-        "title": "Consulting & Sourcing",
-        "description": "China market analysis, supplier verification, and product selection tailored to your Russian sales channel."
+  "workflow": {
+    "title": "4-step cooperation workflow",
+    "subtitle": "From inquiry to compliant delivery and VAT invoicing",
+    "stepLabel": "Step {num}",
+    "steps": {
+      "0": {
+        "title": "Inquiry and consultation",
+        "description": "You describe your needs — we consult on the China market, product selection, and sourcing strategy."
       },
-      "logistics": {
-        "title": "Logistics & Delivery",
-        "description": "Multimodal shipping, cargo insurance, timeline control, and DDP fulfillment to warehouse."
+      "1": {
+        "title": "Audit and verification",
+        "description": "Our China team conducts on-site checks: legal entity, production capacity, and supplier reputation."
+      },
+      "2": {
+        "title": "Contract with Russian OOO",
+        "description": "Your company signs a B2B contract with our Russian OOO — ruble settlement, full legal protection."
+      },
+      "3": {
+        "title": "Compliant delivery and VAT",
+        "description": "Legal customs clearance, delivery to your warehouse, and invoices with 20% VAT."
+      }
+    }
+  },
+  "riskSolution": {
+    "eyebrow": "Control at every stage",
+    "title": "How we protect your business",
+    "subtitle": "We remove four China sourcing risks: verify counterparties, control quality, secure payments, and clear goods compliantly.",
+    "riskLabel": "Risk",
+    "solutionLabel": "Solution",
+    "items": {
+      "factories": {
+        "title": "Fake factories",
+        "problem": "You risk overpaying intermediaries or losing an advance when there is no real production behind the storefront.",
+        "solutionTitle": "Audit and verification",
+        "solution": "On-site factory verification in China with a legal SAIC review.",
+        "visual": {
+          "status": "Verified",
+          "registry": "SAIC registry"
+        }
+      },
+      "quality": {
+        "title": "Defective goods",
+        "problem": "Goods may differ from the sample when production and loading happen without independent control.",
+        "solutionTitle": "Quality control",
+        "solution": "Production inspection and reference-sample matching before loading.",
+        "visual": {
+          "sample": "Reference sample",
+          "production": "Production",
+          "loading": "Loading",
+          "status": "Inspection passed"
+        }
+      },
+      "payments": {
+        "title": "Stalled payments",
+        "problem": "Blocked transactions, FX exposure, and complex direct transfers can stall a purchase.",
+        "solutionTitle": "Settlement through a Russian OOO",
+        "solution": "Direct contract with our Russian legal entity, ruble payments, and 100% cashless settlement.",
+        "visual": {
+          "contract": "OOO contract",
+          "nds": "20% VAT deductible",
+          "payment": "Ruble B2B settlement",
+          "entity": "Kupets Trade",
+          "approved": "Approved"
+        }
       },
       "customs": {
-        "title": "Customs & EAC",
-        "description": "Bidirectional clearance, EAC/OTTS certification, full EAEU compliance."
-      },
-      "settlement": {
-        "title": "Compliant VAT Settlement",
-        "description": "Settlement via Russian LLC, VAT invoices, legal FX control and accounting."
+        "title": "Customs seizure",
+        "problem": "Grey delivery creates fines, delays, and missing documents for your business.",
+        "solutionTitle": "100% compliant customs",
+        "solution": "EAC and OTTS certification with complete customs clearance.",
+        "visual": {
+          "certificate": "Certificate of conformity",
+          "documents": "EAC · OTTS · full clearance",
+          "status": "Release approved"
+        }
       }
     }
   },
-  "categoriesHome": {
-    "title": "Key Product Categories",
-    "subtitle": "Turnkey supply with certification and DDP",
-    "viewAll": "View All Categories",
+  "coreServices": {
+    "title": "Four Core Services",
+    "subtitle": "Consulting, verification, Russia OOO B2B settlement, and compliant customs",
     "items": {
-      "automobiles": {
-        "title": "Automobiles",
-        "description": "New and commercial vehicles from China with full OTTS documentation."
+      "consulting": {
+        "title": "China Market Consulting & Product Selection",
+        "description": "Market analysis, factory sourcing, and procurement strategy tailored to your Russia business."
       },
-      "autoParts": {
-        "title": "Auto Parts",
-        "description": "OEM and aftermarket components with EAC marking and traceability."
+      "legal": {
+        "title": "Russia OOO B2B Settlement & 20% NDS",
+        "description": "B2B contracts with our Russian OOO, ruble payments, and NDS invoices — mitigating FX and tax risks."
       },
-      "hvac": {
-        "title": "HVAC Equipment",
-        "description": "Industrial and residential HVAC, chillers, VRF systems with EAC certification."
+      "customs": {
+        "title": "EAC/OTTS Compliant White Customs",
+        "description": "Legal customs clearance, EAC/OTTS certification, and full permit documentation."
+      },
+      "logistics": {
+        "title": "End-to-End Supply Chain Logistics",
+        "description": "Multimodal China → Russia transport, warehousing, and door-to-door delivery."
       }
     }
   },
-  "whyChooseUs": {
-    "title": "Why Choose Kupez Trade",
-    "subtitle": "Traditional grey trade vs. our full compliance approach",
-    "traditional": {
-      "title": "Traditional Grey Scheme",
-      "items": {
-        "0": "Payment through opaque channels without VAT",
-        "1": "Customs rejection and penalty risks",
-        "2": "No legal protection for the transaction",
-        "3": "Expenses cannot be officially accounted"
+  "contactManagers": {
+    "title": "Contact",
+    "subtitle": "Choose the right channel — we respond within 24 hours",
+    "channels": {
+      "commercial": {
+        "title": "Commercial inquiries (Russia & CIS)",
+        "description": "Procurement, contracts, customs and VAT"
+      },
+      "suppliers": {
+        "title": "Supplier operations (China)",
+        "description": "Factory sourcing, audit and on-site verification"
+      },
+      "press": {
+        "title": "Press & media",
+        "description": "Interviews, partnerships and brand collaboration"
       }
     },
-    "kupez": {
-      "title": "Kupez Trade — Full Compliance",
-      "items": {
-        "0": "VAT invoices from Russian LLC",
-        "1": "EAC / OTTS and full customs documentation",
-        "2": "Public B2B contract and legal protection",
-        "3": "Transparent chain: China → customs → warehouse → payment"
-      }
-    }
-  },
-  "contactSection": {
-    "title": "Request a Quote",
-    "subtitle": "Describe your needs — we will prepare a custom compliance plan within 24 hours"
+    "community": {
+      "title": "Telegram community",
+      "action": "Join"
+    },
+    "formTitle": "Free consultation",
+    "formSubtitle": "Describe your needs — we will contact you within 24 hours",
+    "copied": "Copied!"
   },
   "servicesPage": {
-    "title": "Our Services",
-    "subtitle": "Comprehensive China–Russia B2B supply chain support",
+    "title": "Our services",
+    "subtitle": "Consulting, supplier verification, and China-to-Russia supply chain support",
+    "details": {
+      "eyebrow": "Depth of support",
+      "title": "One system for the full supply chain",
+      "subtitle": "After the risk review, specialists in sourcing, documentation, certification, and logistics take the shipment forward."
+    },
+    "supplierVerification": {
+      "title": "Supplier authenticity and fraud screening",
+      "description": "Share your Chinese supplier details — we verify legal entity, licenses, litigation history, and reputation to protect against fraud.",
+      "features": {
+        "0": "Registration check in China's corporate registry",
+        "1": "Litigation and financial risk analysis",
+        "2": "On-site production inspection when needed",
+        "3": "Report with recommendation: proceed or decline"
+      },
+      "cta": "Request supplier verification"
+    },
     "items": {
       "consulting": {
-        "title": "Consulting & Sourcing",
-        "description": "In-depth China market analysis, factory audits, supplier negotiations, and optimal product specifications for your Russian business.",
+        "title": "Market consulting and factory matching",
+        "description": "Market analysis, factory sourcing, negotiations, and specifications tailored to your Russia business.",
         "features": {
-          "0": "Supplier due diligence and license verification",
-          "1": "Price and MOQ comparative analysis",
-          "2": "Technical specifications and requirement documents",
-          "3": "Sample and trial batch support"
+          "0": "Procurement strategy and competitor analysis",
+          "1": "Shortlist of verified factories",
+          "2": "Technical specs and requirement documents",
+          "3": "Sample and pilot batch support"
         }
       },
-      "logistics": {
-        "title": "Logistics & Delivery",
-        "description": "International supply chain management: sea, rail, and road routes with full tracking.",
+      "legal": {
+        "title": "Legal and tax security with 20% VAT",
+        "description": "Settlement via OOO «Kupets Trade» — a registered Russian entity with full accounting and tax documentation.",
         "features": {
-          "0": "FOB / CIF / DDP — flexible Incoterms",
-          "1": "Cargo consolidation and warehousing in China",
-          "2": "Cargo insurance and packaging inspection",
-          "3": "Delivery to client warehouse in Russia"
+          "0": "B2B contract between your company and our OOO",
+          "1": "Invoices with 20% VAT — deductible",
+          "2": "Ruble payments, compliant FX control",
+          "3": "Acts, waybills, and full document flow"
         }
       },
       "customs": {
-        "title": "Customs Clearance",
-        "description": "Bidirectional customs support: declaration, HS classification, EAC and OTTS certification for vehicles.",
+        "title": "Customs clearance and EAC certification",
+        "description": "Compliant customs: HS classification, EAC, GOST, and OTTS certification with full permits.",
         "features": {
           "0": "Duty calculation and customs value optimization",
-          "1": "EAEU permit documentation",
-          "2": "EAC / OTTS / conformity declarations",
+          "1": "Full EAC, GOST, and OTTS certification package",
+          "2": "EAEU permit documents",
           "3": "Customs post representation"
         }
       },
-      "settlement": {
-        "title": "Compliant VAT Settlement",
-        "description": "Settlement through Kupez Trade LLC — Russian legal entity with full accounting and tax documentation.",
+      "logistics": {
+        "title": "China–Russia integrated logistics",
+        "description": "Sea, rail, and road — from China warehouse to your destination in Russia.",
         "features": {
-          "0": "B2B contract between Russian LLC and your company",
-          "1": "VAT invoices (20%) for tax deduction",
-          "2": "Legal FX control and SWIFT transfers",
-          "3": "Acts, waybills, and full document flow"
+          "0": "Flexible Incoterms",
+          "1": "Consolidation and warehousing in China",
+          "2": "Cargo insurance and packaging control",
+          "3": "Delivery to client warehouse in Russia"
         }
       }
-    }
-  },
-  "categoriesPage": {
-    "title": "Product Categories",
-    "subtitle": "Certified supplies with complete documentation",
-    "certification": "Certification Status",
-    "specs": "Specifications",
-    "inquire": "Request Quote",
-    "downloadSpec": "Download Spec Sheet",
-    "filterAll": "All",
-    "items": {
-      "automobiles": {
-        "title": "Automobiles",
-        "description": "New passenger and commercial vehicles from Chinese brands with full customs and certification package.",
-        "certStatus": "OTTS / EAC — full processing",
-        "specs": {
-          "0": "Passenger and LCV models (EV, ICE, Hybrid)",
-          "1": "Commercial vehicles and special equipment",
-          "2": "Full package: OTTS, SBKTS, customs declaration",
-          "3": "DDP delivery to client region"
-        }
+    },
+    "graphics": {
+      "supplierVerification": {
+        "badge": "Verified",
+        "risk": "0 risk",
+        "authentic": "100% authentic"
       },
-      "autoParts": {
-        "title": "Auto Parts",
-        "description": "OEM and aftermarket components with EAC marking and full origin traceability.",
-        "certStatus": "EAC — declaration / conformity certificate",
-        "specs": {
-          "0": "Engines, transmissions, suspension",
-          "1": "Body parts and lighting",
-          "2": "Consumables and filters",
-          "3": "Consolidation and warehouse QC"
-        }
+      "consulting": {
+        "nodeCn": "China",
+        "nodeFactory": "Factory A",
+        "nodeAlt": "Factory B",
+        "nodeTop": "Top match",
+        "matchScore": "92%"
       },
-      "hvac": {
-        "title": "HVAC Equipment",
-        "description": "Industrial and residential air conditioning, chillers, VRF/VRV with mandatory EAC certification.",
-        "certStatus": "EAC — mandatory HVAC certification",
-        "specs": {
-          "0": "VRF/VRV systems and split units",
-          "1": "Industrial chillers and rooftop units",
-          "2": "Components and BMS controllers",
-          "3": "Installation and commissioning support"
-        }
+      "legal": {
+        "ndsTitle": "VAT deductible",
+        "ndsSubtitle": "accepted for deduction",
+        "line1": "B2B contract",
+        "line2": "Tax invoice",
+        "stampShort": "Kupets",
+        "stampHover": "OOO «Kupets Trade» — contract approved"
+      },
+      "customs": {
+        "passTitle": "Clearance pass",
+        "passHover": "White customs · 100% legal pass"
+      },
+      "logistics": {
+        "nodeWarehouseCn": "CN warehouse",
+        "nodeBorder": "Customs",
+        "nodeWarehouseRu": "RU warehouse",
+        "modeSea": "Sea",
+        "modeRail": "Rail",
+        "modeRoad": "Road",
+        "modes": "Multimodal delivery"
       }
     }
   },
   "compliancePage": {
-    "title": "Compliance & Trust",
-    "subtitle": "Transparent legal architecture for secure B2B transactions",
-    "ooo": {
-      "title": "Russian LLC Architecture",
-      "description": "Kupez Trade LLC is a registered Russian legal entity acting as importer and B2B contract counterparty.",
+    "title": "Compliance & Team",
+    "subtitle": "Dual operational base: Nanjing (China) + Moscow (Russia OOO) — full trust for Russian buyers",
+    "chinaHQ": {
+      "title": "Nanjing HQ — Field Operations",
+      "description": "Our China team conducts on-site factory audits, quality inspections, and supply chain operations.",
       "points": {
-        "0": "Public EGRUL registration — full legal transparency",
-        "1": "Bank account in Russian bank with FX control",
-        "2": "Import activity licenses and permits",
+        "0": "On-site audit and production inspection",
+        "1": "Supplier due diligence on the ground",
+        "2": "Quality control and China warehouse logistics",
+        "3": "Direct contact with source factories"
+      }
+    },
+    "russiaOOO": {
+      "title": "OOO «Kupets Trade» — Russian Legal Entity",
+      "description": "Registered Russian OOO acts as importer and B2B contract counterparty with your company.",
+      "points": {
+        "0": "Public registration in EGRUL",
+        "1": "Corporate bank account in Russia",
+        "2": "B2B contracts and invoices with 20% NDS",
         "3": "Professional accounting and tax reporting"
       }
     },
     "eac": {
-      "title": "EAC Certification Process",
-      "description": "Step-by-step conformity documentation per EAEU requirements.",
+      "title": "EAC / OTTS Certification Process",
+      "description": "Step-by-step EAEU compliance documentation.",
       "steps": {
         "0": "Product classification and certification scheme",
-        "1": "Sample selection and laboratory testing",
+        "1": "Sampling and laboratory testing",
         "2": "EAC declaration / certificate issuance",
-        "3": "Product marking and registry registration"
+        "3": "Marking and registry registration"
       }
     },
     "nds": {
-      "title": "VAT Invoice Logic",
-      "description": "Legal tax chain for full expense accounting in Russia.",
+      "title": "NDS Invoices — Legal Tax Chain",
+      "description": "Full expense recognition for your Russian company via B2B settlement with our OOO.",
       "points": {
-        "0": "B2B contract between your company and Kupez Trade LLC",
-        "1": "VAT invoice at 20% — deductible input tax",
-        "2": "Waybill (TORG-12) and acceptance certificate",
-        "3": "Full traceability: contract → payment → customs → delivery"
+        "0": "B2B contract: your company ↔ OOO «Kupets Trade»",
+        "1": "Invoice with 20% NDS — deductible",
+        "2": "TORG-12, acceptance certificates",
+        "3": "Traceability: contract → payment → customs → delivery"
       }
     },
     "flow": {
-      "eyebrow": "End-to-End",
+      "eyebrow": "Full cycle",
+      "separator": "→",
       "steps": {
-        "china": "China",
-        "eac": "EAC / OTTS",
-        "customs": "Customs",
-        "b2b": "LLC B2B",
-        "nds": "VAT Invoice"
+        "china": "Nanjing audit",
+        "eac": "EAC and OTTS",
+        "customs": "Compliant customs",
+        "b2b": "Russian OOO contract",
+        "nds": "VAT 20%"
       }
     }
   },
   "contactPage": {
     "title": "Contact Us",
-    "subtitle": "We serve clients in China and Russia — choose your preferred channel",
-    "telegram": {
-      "label": "Telegram",
-      "value": "@kjim2036",
-      "action": "Message on Telegram"
-    },
-    "email": {
-      "label": "Email",
-      "value": "hkznobbs@gmail.com",
-      "action": "Send Email"
-    },
-    "offices": {
-      "title": "Offices",
-      "china": {
-        "label": "China (Operations Center)",
-        "address": "Guangdong Province — available on request"
+    "subtitle": "Choose a channel — we respond within 24 hours",
+    "channels": {
+      "commercial": {
+        "title": "Commercial inquiries (Russia & CIS)",
+        "description": "Procurement, contracts, customs and VAT"
       },
-      "russia": {
-        "label": "Russia (Legal Entity)",
-        "address": "Moscow / region — available on request"
+      "suppliers": {
+        "title": "Supplier operations (China)",
+        "description": "Factory sourcing, audit and on-site verification"
+      },
+      "press": {
+        "title": "Press & media",
+        "description": "Interviews, partnerships and brand collaboration"
       }
     },
-    "formTitle": "Inquiry Form",
-    "formSubtitle": "Fill out the form — we will respond within 24 hours"
+    "community": {
+      "title": "Telegram community",
+      "action": "Join"
+    },
+    "copied": "Copied!",
+    "offices": {
+      "title": "Operational Bases",
+      "china": {
+        "label": "China — HQ (Nanjing)",
+        "address": "Jiangsu Province, Nanjing — address on request"
+      },
+      "russia": {
+        "label": "Russia — OOO «Kupets Trade» (Moscow)",
+        "address": "Moscow — address on request"
+      }
+    },
+    "formTitle": "Free consultation",
+    "formSubtitle": "Fill in the form — we respond within 24 hours"
   },
   "form": {
     "name": "Name / Company",
@@ -251,43 +346,48 @@
     "email": "Email",
     "emailPlaceholder": "your@company.com",
     "phone": "Phone / Telegram",
-    "phonePlaceholder": "+7 / +86 ...",
-    "category": "Category of Interest",
-    "categoryPlaceholder": "Select category",
+    "phonePlaceholder": "+7 or +86",
+    "category": "Topic",
+    "categoryPlaceholder": "Select topic",
     "categories": {
-      "automobiles": "Automobiles",
-      "autoParts": "Auto Parts",
-      "hvac": "HVAC Equipment",
-      "services": "Services / Consulting",
-      "other": "Other"
+      "consulting": "Consultation and factory search",
+      "supplierVerification": "Supplier audit",
+      "customsNds": "Customs and VAT questions",
+      "press": "Press and collaboration"
     },
-    "message": "Message",
-    "messagePlaceholder": "Describe your needs, volume, timeline...",
+    "message": "Describe your needs",
+    "messagePlaceholder": "Product, volume, timeline, supplier details (if any)",
     "submit": "Submit Inquiry",
-    "submitting": "Submitting...",
-    "success": "Inquiry sent! We will contact you shortly.",
+    "submitting": "Submitting",
+    "success": "Inquiry sent. We will contact you shortly.",
+    "mailSubjectBrand": "Kupez Trade",
     "errors": {
-      "nameRequired": "Please enter name or company",
+      "nameRequired": "Please enter your name or company",
       "emailInvalid": "Please enter a valid email",
       "messageRequired": "Please describe your inquiry",
-      "categoryRequired": "Please select a category"
+      "categoryRequired": "Please select an inquiry type"
     }
   },
   "footer": {
-    "company": "Kupez Trade / ООО Купец Трейд",
-    "tagline": "Making China Accessible to Everyone",
+    "company": "Kupez Trade",
+    "tagline": "Making China accessible for every business",
     "rights": "All rights reserved",
-    "contact": "Contact",
-    "quickLinks": "Quick Links"
-  },
-  "floatingCta": {
-    "telegram": "Telegram",
-    "email": "Email",
+    "managers": "Contact",
+    "channels": {
+      "commercial": "Commercial inquiries",
+      "suppliers": "Suppliers in China",
+      "press": "Press & media"
+    },
+    "community": "Telegram community",
+    "quickLinks": "Navigation",
     "copied": "Copied!"
   },
+  "floatingCta": {
+    "consultation": "Free consultation"
+  },
   "common": {
-    "learnMore": "Learn More",
-    "contactUs": "Contact Us",
-    "getQuote": "Get Quote"
+    "learnMore": "Learn more",
+    "contactUs": "Contact us",
+    "getConsultation": "Get consultation"
   }
 }

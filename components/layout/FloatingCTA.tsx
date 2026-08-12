@@ -1,56 +1,28 @@
 "use client";
 
-import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Mail, Send, Check } from "lucide-react";
-import { cn } from "@/lib/utils";
-
-const TELEGRAM_URL = "https://t.me/kjim2036";
-const EMAIL = "hkznobbs@gmail.com";
+import { MessageCircle } from "lucide-react";
+import { CONTACT } from "@/lib/constants";
 
 export function FloatingCTA() {
   const t = useTranslations("floatingCta");
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = async () => {
-    await navigator.clipboard.writeText(EMAIL);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2">
+    <div className="fixed bottom-3 right-3 z-50 sm:bottom-6 sm:right-6">
       <a
-        href={TELEGRAM_URL}
+        href={CONTACT.telegram.community.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#229ED9] text-white shadow-lg transition hover:scale-105 sm:h-auto sm:w-auto sm:gap-2 sm:rounded-full sm:px-4 sm:py-2.5"
-        aria-label={t("telegram")}
+        className="float-cta-community group"
+        aria-label={t("consultation")}
       >
-        <Send className="h-4 w-4" />
-        <span className="hidden text-sm font-medium sm:inline">{t("telegram")}</span>
+        <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-ocean-muted/30 ring-1 ring-ocean-muted/50 transition-all duration-300 ease-out group-hover:ring-accent-gold/40">
+          <MessageCircle className="h-4 w-4 text-slate-300" />
+        </div>
+        <div className="relative min-w-0">
+          <div className="whitespace-nowrap text-xs font-semibold text-slate-50 sm:text-sm">{t("consultation")}</div>
+        </div>
       </a>
-
-      <button
-        type="button"
-        onClick={handleCopyEmail}
-        className={cn(
-          "flex h-11 w-11 items-center justify-center rounded-full border shadow-lg transition hover:scale-105 sm:h-auto sm:w-auto sm:gap-2 sm:rounded-full sm:px-4 sm:py-2.5",
-          copied
-            ? "border-emerald-400/50 bg-emerald-50 text-emerald-700"
-            : "border-gold/40 bg-white text-navy-deep hover:border-gold"
-        )}
-        aria-label={t("email")}
-      >
-        {copied ? (
-          <Check className="h-4 w-4" />
-        ) : (
-          <Mail className="h-4 w-4" />
-        )}
-        <span className="hidden text-sm font-medium sm:inline">
-          {copied ? t("copied") : t("email")}
-        </span>
-      </button>
     </div>
   );
 }

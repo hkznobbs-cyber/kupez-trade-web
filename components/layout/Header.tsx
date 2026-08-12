@@ -15,6 +15,7 @@ const localeLabels: Record<Locale, string> = {
 
 export function Header() {
   const t = useTranslations("nav");
+  const brand = useTranslations("brand");
   const pathname = usePathname();
   const currentLocale = useLocale() as Locale;
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -22,19 +23,19 @@ export function Header() {
   const navItems = [
     { href: "/", label: t("home") },
     { href: "/services", label: t("services") },
-    { href: "/categories", label: t("categories") },
     { href: "/compliance", label: t("compliance") },
     { href: "/contact", label: t("contact") },
   ] as const;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-deep/95 backdrop-blur-md">
+    <header className="glass-header">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="group flex flex-col">
           <span className="text-lg font-bold tracking-tight text-white">
-            Kupez<span className="font-normal text-slate-300"> Trade</span>
+            {brand("primary")}
+            <span className="ml-1 font-normal text-slate-400">{brand("secondary")}</span>
           </span>
-          <span className="h-px w-0 bg-gold transition-all group-hover:w-full" />
+          <span className="h-px w-0 bg-gradient-to-r from-accent-gold/40 to-transparent transition-all duration-300 ease-out group-hover:w-full" />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -43,10 +44,10 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                "text-sm font-medium transition-colors",
+                "relative text-sm font-medium transition-all duration-300 ease-out after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent-gold/30 after:transition-all after:duration-300 after:ease-out hover:after:w-full",
                 pathname === item.href
-                  ? "text-gold"
-                  : "text-slate-300 hover:text-white"
+                  ? "text-slate-200 after:w-full"
+                  : "text-slate-400 hover:text-slate-200"
               )}
             >
               {item.label}
@@ -55,17 +56,17 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-1 rounded-md border border-white/10 p-0.5 sm:flex">
+          <div className="hidden items-center gap-0.5 rounded-lg border border-slate-700/60 bg-slate-800/50 p-0.5 backdrop-blur-sm sm:flex">
             {routing.locales.map((locale) => (
               <Link
                 key={locale}
                 href={pathname}
                 locale={locale}
                 className={cn(
-                  "rounded px-2.5 py-1 text-xs font-semibold transition-colors",
+                  "rounded-md px-2.5 py-1 text-xs font-semibold transition-all",
                   currentLocale === locale
-                    ? "bg-white/10 text-gold"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-white/[0.08] text-slate-200"
+                    : "text-slate-500 hover:text-slate-300"
                 )}
               >
                 {localeLabels[locale]}
@@ -75,7 +76,7 @@ export function Header() {
 
           <button
             type="button"
-            className="rounded-md p-2 text-slate-300 md:hidden"
+            className="rounded-lg p-2 text-slate-300 transition hover:bg-slate-800/60 md:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
@@ -86,7 +87,7 @@ export function Header() {
 
       <nav
         className={cn(
-          "border-t border-white/10 bg-navy-deep px-4 py-4 md:hidden",
+          "border-t border-slate-800/80 bg-slate-900/95 px-4 py-4 backdrop-blur-md md:hidden",
           !mobileOpen && "hidden"
         )}
         aria-hidden={!mobileOpen}
@@ -99,13 +100,13 @@ export function Header() {
               onClick={() => setMobileOpen(false)}
               className={cn(
                 "text-sm font-medium",
-                pathname === item.href ? "text-gold" : "text-slate-300"
+                  pathname === item.href ? "text-slate-200" : "text-slate-400"
               )}
             >
               {item.label}
             </Link>
           ))}
-          <div className="mt-2 flex gap-2 border-t border-white/10 pt-3">
+          <div className="mt-2 flex gap-2 border-t border-slate-800 pt-3">
             {routing.locales.map((locale) => (
               <Link
                 key={locale}
@@ -113,10 +114,10 @@ export function Header() {
                 locale={locale}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "rounded px-2.5 py-1 text-xs font-semibold",
+                  "rounded-md px-2.5 py-1 text-xs font-semibold",
                   currentLocale === locale
-                    ? "bg-white/10 text-gold"
-                    : "text-slate-400"
+                      ? "bg-white/[0.08] text-slate-200"
+                      : "text-slate-500"
                 )}
               >
                 {localeLabels[locale]}

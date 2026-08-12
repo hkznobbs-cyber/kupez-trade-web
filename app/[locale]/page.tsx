@@ -1,9 +1,9 @@
 import { setRequestLocale } from "next-intl/server";
 import { Hero } from "@/components/sections/Hero";
+import { Workflow } from "@/components/sections/Workflow";
+import { RiskSolutionBento } from "@/components/sections/RiskSolutionBento";
 import { Capabilities } from "@/components/sections/Capabilities";
-import { CategoryShowcase } from "@/components/sections/CategoryShowcase";
-import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
-import { ContactSection } from "@/components/sections/ContactSection";
+import { ContactManagersSection } from "@/components/sections/ContactManagersSection";
 
 type Props = {
   params: { locale: string };
@@ -15,10 +15,10 @@ export default function HomePage({ params: { locale } }: Props) {
   return (
     <>
       <Hero />
+      <RiskSolutionBento />
+      <Workflow />
       <Capabilities />
-      <CategoryShowcase />
-      <WhyChooseUs />
-      <ContactSection />
+      <ContactManagersSection />
     </>
   );
 }

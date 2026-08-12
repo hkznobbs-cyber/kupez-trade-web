@@ -7,20 +7,20 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { cn } from "@/lib/utils";
 import { Send, CheckCircle2 } from "lucide-react";
+import { getFormRecipientEmail, type FormCategory } from "@/lib/constants";
 
 const categoryValues = [
-  "automobiles",
-  "autoParts",
-  "hvac",
-  "services",
-  "other",
-] as const;
+  "consulting",
+  "supplierVerification",
+  "customsNds",
+  "press",
+] as const satisfies readonly FormCategory[];
 
 type FormData = {
   name: string;
   email: string;
   phone?: string;
-  category: (typeof categoryValues)[number];
+  category: FormCategory;
   message: string;
 };
 
@@ -50,14 +50,16 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
     reset,
   } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { category: "services" },
+    defaultValues: { category: "consulting" },
   });
 
   const onSubmit = async (data: FormData) => {
-    const mailto = `mailto:hkznobbs@gmail.com?subject=${encodeURIComponent(
-      `[Kupez Trade RFQ] ${data.name} — ${data.category}`
+    const recipient = getFormRecipientEmail(data.category);
+    const topic = t(`categories.${data.category}`);
+    const mailto = `mailto:${recipient}?subject=${encodeURIComponent(
+      `[${t("mailSubjectBrand")}] ${topic} — ${data.name}`
     )}&body=${encodeURIComponent(
-      `Name/Company: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone ?? "—"}\nCategory: ${data.category}\n\n${data.message}`
+      `${t("name")}: ${data.name}\n${t("email")}: ${data.email}\n${t("phone")}: ${data.phone ?? "—"}\n${t("category")}: ${topic}\n\n${data.message}`
     )}`;
     window.location.href = mailto;
     setSubmitted(true);
@@ -66,7 +68,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
   };
 
   const inputClass =
-    "w-full rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-gold/60 focus:outline-none focus:ring-1 focus:ring-gold/40";
+    "w-full rounded-lg border border-slate-300/80 bg-white px-4 py-2.5 text-sm text-studio-ink placeholder:text-slate-400 transition-all duration-300 ease-out focus:border-ocean-surface/40 focus:outline-none focus:ring-1 focus:ring-ocean-surface/20";
 
   return (
     <form
@@ -75,7 +77,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
       className={cn("space-y-5", className)}
     >
       {submitted && (
-        <div className="flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           {t("success")}
         </div>
@@ -83,54 +85,54 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
 
       <div className="grid gap-5 md:grid-cols-2">
         <div>
-          <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor={`${id}-name`} className="mb-1.5 block text-sm font-medium text-slate-300">
             {t("name")}
           </label>
           <input
-            id="name"
+            id={`${id}-name`}
             {...register("name")}
             placeholder={t("namePlaceholder")}
             className={cn(inputClass, errors.name && "border-red-400")}
           />
           {errors.name && (
-            <div className="mt-1 text-xs text-red-600">{errors.name.message}</div>
+            <div className="mt-1 text-xs text-red-400">{errors.name.message}</div>
           )}
         </div>
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor={`${id}-email`} className="mb-1.5 block text-sm font-medium text-slate-300">
             {t("email")}
           </label>
           <input
-            id="email"
+            id={`${id}-email`}
             type="email"
             {...register("email")}
             placeholder={t("emailPlaceholder")}
             className={cn(inputClass, errors.email && "border-red-400")}
           />
           {errors.email && (
-            <div className="mt-1 text-xs text-red-600">{errors.email.message}</div>
+            <div className="mt-1 text-xs text-red-400">{errors.email.message}</div>
           )}
         </div>
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
         <div>
-          <label htmlFor="phone" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor={`${id}-phone`} className="mb-1.5 block text-sm font-medium text-slate-300">
             {t("phone")}
           </label>
           <input
-            id="phone"
+            id={`${id}-phone`}
             {...register("phone")}
             placeholder={t("phonePlaceholder")}
             className={inputClass}
           />
         </div>
         <div>
-          <label htmlFor="category" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor={`${id}-category`} className="mb-1.5 block text-sm font-medium text-slate-300">
             {t("category")}
           </label>
           <select
-            id="category"
+            id={`${id}-category`}
             {...register("category")}
             className={cn(inputClass, errors.category && "border-red-400")}
           >
@@ -142,32 +144,28 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
             ))}
           </select>
           {errors.category && (
-            <div className="mt-1 text-xs text-red-600">{errors.category.message}</div>
+            <div className="mt-1 text-xs text-red-400">{errors.category.message}</div>
           )}
         </div>
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-slate-700">
+        <label htmlFor={`${id}-message`} className="mb-1.5 block text-sm font-medium text-slate-300">
           {t("message")}
         </label>
         <textarea
-          id="message"
+          id={`${id}-message`}
           rows={4}
           {...register("message")}
           placeholder={t("messagePlaceholder")}
           className={cn(inputClass, "resize-none", errors.message && "border-red-400")}
         />
         {errors.message && (
-          <div className="mt-1 text-xs text-red-600">{errors.message.message}</div>
+          <div className="mt-1 text-xs text-red-400">{errors.message.message}</div>
         )}
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="btn-primary w-full md:w-auto"
-      >
+      <button type="submit" disabled={isSubmitting} className="btn-primary w-full md:w-auto">
         <Send className="mr-2 h-4 w-4" />
         {isSubmitting ? t("submitting") : t("submit")}
       </button>

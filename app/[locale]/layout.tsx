@@ -54,7 +54,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
     <html lang={locale} className="scroll-smooth" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${inter.variable} min-h-screen bg-surface-light font-sans text-slate-800 antialiased`}
+        className={`${inter.variable} min-h-screen font-sans antialiased`}
       >
         <NextIntlClientProvider messages={messages}>
           <div className="flex min-h-screen flex-col">
