@@ -57,9 +57,9 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
     const recipient = getFormRecipientEmail(data.category);
     const topic = t(`categories.${data.category}`);
     const mailto = `mailto:${recipient}?subject=${encodeURIComponent(
-      `[${t("mailSubjectBrand")}] ${topic} — ${data.name}`
+      `[${t("mailSubjectBrand")}] ${topic} - ${data.name}`
     )}&body=${encodeURIComponent(
-      `${t("name")}: ${data.name}\n${t("email")}: ${data.email}\n${t("phone")}: ${data.phone ?? "—"}\n${t("category")}: ${topic}\n\n${data.message}`
+      `${t("name")}: ${data.name}\n${t("email")}: ${data.email}\n${t("phone")}: ${data.phone ?? "-"}\n${t("category")}: ${topic}\n\n${data.message}`
     )}`;
     window.location.href = mailto;
     setSubmitted(true);
@@ -68,7 +68,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
   };
 
   const inputClass =
-    "w-full rounded-lg border border-slate-300/80 bg-white px-4 py-2.5 text-sm text-studio-ink placeholder:text-slate-400 transition-all duration-300 ease-out focus:border-ocean-surface/40 focus:outline-none focus:ring-1 focus:ring-ocean-surface/20";
+    "w-full rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 transition-all duration-200 ease-out focus:border-emerald-400/60 focus:outline-none focus:ring-2 focus:ring-emerald-400/15";
 
   return (
     <form
@@ -77,7 +77,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
       className={cn("space-y-5", className)}
     >
       {submitted && (
-        <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div className="flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/[0.08] px-4 py-3 text-sm text-emerald-300">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           {t("success")}
         </div>
@@ -85,7 +85,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
 
       <div className="grid gap-5 md:grid-cols-2">
         <div>
-          <label htmlFor={`${id}-name`} className="mb-1.5 block text-sm font-medium text-slate-300">
+          <label htmlFor={`${id}-name`} className="mb-1.5 block text-sm font-medium text-zinc-300">
             {t("name")}
           </label>
           <input
@@ -99,7 +99,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
           )}
         </div>
         <div>
-          <label htmlFor={`${id}-email`} className="mb-1.5 block text-sm font-medium text-slate-300">
+          <label htmlFor={`${id}-email`} className="mb-1.5 block text-sm font-medium text-zinc-300">
             {t("email")}
           </label>
           <input
@@ -117,7 +117,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
 
       <div className="grid gap-5 md:grid-cols-2">
         <div>
-          <label htmlFor={`${id}-phone`} className="mb-1.5 block text-sm font-medium text-slate-300">
+          <label htmlFor={`${id}-phone`} className="mb-1.5 block text-sm font-medium text-zinc-300">
             {t("phone")}
           </label>
           <input
@@ -128,7 +128,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
           />
         </div>
         <div>
-          <label htmlFor={`${id}-category`} className="mb-1.5 block text-sm font-medium text-slate-300">
+          <label htmlFor={`${id}-category`} className="mb-1.5 block text-sm font-medium text-zinc-300">
             {t("category")}
           </label>
           <select
@@ -150,7 +150,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
       </div>
 
       <div>
-        <label htmlFor={`${id}-message`} className="mb-1.5 block text-sm font-medium text-slate-300">
+        <label htmlFor={`${id}-message`} className="mb-1.5 block text-sm font-medium text-zinc-300">
           {t("message")}
         </label>
         <textarea
@@ -165,7 +165,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
         )}
       </div>
 
-      <button type="submit" disabled={isSubmitting} className="btn-primary w-full md:w-auto">
+      <button type="submit" disabled={isSubmitting} className="button-signal w-full disabled:cursor-not-allowed disabled:opacity-60 md:w-auto">
         <Send className="mr-2 h-4 w-4" />
         {isSubmitting ? t("submitting") : t("submit")}
       </button>

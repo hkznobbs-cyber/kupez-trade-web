@@ -1,18 +1,18 @@
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
+  eyebrow?: string;
   title: string;
   subtitle?: string;
   align?: "left" | "center";
-  dark?: boolean;
   className?: string;
 };
 
 export function SectionHeading({
+  eyebrow,
   title,
   subtitle,
   align = "center",
-  dark = false,
   className,
 }: SectionHeadingProps) {
   return (
@@ -23,29 +23,22 @@ export function SectionHeading({
         className
       )}
     >
-      <div
-        className={cn(
-          "gold-accent-line mb-4",
-          align === "center" && "mx-auto"
-        )}
-      />
+      {eyebrow && (
+        <span className="mb-4 block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
+          {eyebrow}
+        </span>
+      )}
       <h2
         className={cn(
-          "text-2xl font-bold tracking-tight md:text-3xl",
-          dark ? "text-slate-50" : "text-studio-ink"
+          "mb-4 text-3xl font-semibold tracking-tight text-zinc-50 lg:text-4xl",
         )}
       >
         {title}
       </h2>
       {subtitle && (
-        <div
-          className={cn(
-            "mt-3 text-base md:text-lg",
-            dark ? "text-slate-300" : "text-slate-600"
-          )}
-        >
+        <p className="max-w-2xl text-base text-zinc-400">
           {subtitle}
-        </div>
+        </p>
       )}
     </div>
   );

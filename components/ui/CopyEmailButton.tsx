@@ -35,7 +35,7 @@ export function CopyEmailButton({
         type="button"
         onClick={handleCopy}
           className={cn(
-          "group flex w-full items-center gap-2 rounded-lg border border-transparent px-2 py-1.5 text-left text-sm text-slate-300 transition-all duration-300 ease-out hover:border-accent-gold/40 hover:bg-white/5 hover:text-slate-200",
+          "group flex w-full items-center gap-2 rounded-xl border border-transparent px-2 py-1.5 text-left text-sm text-zinc-300 transition-all duration-200 ease-out hover:border-emerald-400/40 hover:bg-zinc-800 hover:text-zinc-200",
           className
         )}
       >
@@ -56,7 +56,7 @@ export function CopyEmailButton({
         role="status"
         aria-live="polite"
         className={cn(
-          "pointer-events-none absolute -top-10 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-lg border border-emerald-500/30 bg-slate-900/95 px-3 py-1.5 text-xs font-medium text-emerald-300 shadow-lg backdrop-blur-md transition-all duration-300",
+          "pointer-events-none absolute -top-10 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-xl border border-emerald-500/30 bg-zinc-900/95 px-3 py-1.5 text-xs font-medium text-emerald-300 shadow-lg backdrop-blur-md transition-all duration-200",
           copied ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
         )}
       >

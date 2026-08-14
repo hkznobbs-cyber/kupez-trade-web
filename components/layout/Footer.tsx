@@ -3,7 +3,6 @@ import { Link } from "@/i18n/navigation";
 import { Users } from "lucide-react";
 import { CONTACT } from "@/lib/constants";
 import { FooterManagers } from "@/components/layout/FooterManagers";
-import { AmbientMeshBackground } from "@/components/ui/AmbientMeshBackground";
 
 export async function Footer() {
   const t = await getTranslations("footer");
@@ -19,21 +18,21 @@ export async function Footer() {
   ] as const;
 
   return (
-    <footer className="relative overflow-hidden border-t border-ocean-surface/80 bg-ocean-deep/90 backdrop-blur-md">
-      <AmbientMeshBackground variant="subtle" />
-      <div className="container relative mx-auto px-4 py-12">
+    <footer className="relative overflow-hidden border-t border-zinc-800/80 bg-zinc-950">
+      <div className="site-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden />
+      <div className="max-w-7xl relative mx-auto px-6 lg:px-8 py-14">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
-            <div className="text-lg font-bold text-white">
+            <div className="text-lg font-semibold text-zinc-50">
               {brand("primary")}
-              <span className="ml-1 font-normal text-slate-400">{brand("secondary")}</span>
+              <span className="ml-1 font-normal text-zinc-400">{brand("secondary")}</span>
             </div>
-            <div className="mt-1 text-sm text-slate-400">{t("tagline")}</div>
-            <div className="mt-3 text-sm text-slate-500">{brand("legalName")}</div>
+            <div className="mt-1 text-sm text-zinc-400">{t("tagline")}</div>
+            <div className="mt-3 text-sm text-zinc-500">{brand("legalName")}</div>
           </div>
 
           <div>
-            <div className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-500">
+            <div className="mb-3 text-sm font-medium text-zinc-500">
               {t("quickLinks")}
             </div>
             <ul className="space-y-2">
@@ -41,7 +40,7 @@ export async function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate-400 transition hover:text-slate-200"
+                    className="text-sm text-zinc-400 transition hover:text-zinc-200"
                   >
                     {link.label}
                   </Link>
@@ -51,7 +50,7 @@ export async function Footer() {
           </div>
 
           <div>
-            <div className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-500">
+            <div className="mb-3 text-sm font-medium text-zinc-500">
               {t("managers")}
             </div>
             <FooterManagers />
@@ -59,7 +58,7 @@ export async function Footer() {
               href={CONTACT.telegram.community.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-slate-400 transition hover:bg-white/5 hover:text-slate-200"
+              className="mt-4 flex items-center gap-2 rounded-xl px-2 py-1.5 text-sm text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-200"
             >
               <Users className="h-3.5 w-3.5 shrink-0" aria-hidden />
               <span>{t("community")}</span>
@@ -67,8 +66,8 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-ocean-surface/60 pt-6 text-center">
-          <div className="text-xs text-slate-600">
+        <div className="mt-10 border-t border-zinc-800/60 pt-6 text-center">
+          <div className="text-xs text-zinc-600">
             © {year} {t("company")}. {t("rights")}
           </div>
         </div>

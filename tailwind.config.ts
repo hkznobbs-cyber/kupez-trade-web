@@ -17,26 +17,37 @@ const config: Config = {
     },
     extend: {
       colors: {
+        graphite: {
+          950: "#09090b",
+          900: "#18181b",
+          850: "#202024",
+          800: "#27272a",
+        },
+        signal: {
+          DEFAULT: "#34d399",
+          bright: "#6ee7b7",
+          muted: "#10b981",
+        },
         ocean: {
-          deep: "#0B132B",
-          surface: "#1C2541",
-          muted: "#243B6B",
+          deep: "#09090b",
+          surface: "#18181b",
+          muted: "#27272a",
         },
         studio: {
-          white: "#F8FAFC",
-          ink: "#0F172A",
+          white: "#fafafa",
+          ink: "#fafafa",
         },
         accent: {
-          gold: "#C5A059",
-          amber: "#D97706",
+          gold: "#34d399",
+          amber: "#34d399",
         },
-        "navy-deep": "#0B132B",
+        "navy-deep": "#09090b",
         gold: {
-          DEFAULT: "#C5A059",
-          muted: "#C5A059",
+          DEFAULT: "#34d399",
+          muted: "#10b981",
         },
-        "surface-light": "#F8FAFC",
-        "surface-muted": "#F1F5F9",
+        "surface-light": "#18181b",
+        "surface-muted": "#18181b",
       },
       transitionTimingFunction: {
         enterprise: "cubic-bezier(0.22, 1, 0.36, 1)",

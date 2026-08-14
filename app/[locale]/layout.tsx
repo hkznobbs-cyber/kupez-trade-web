@@ -6,15 +6,14 @@ import {
   setRequestLocale,
 } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { routing, type Locale } from "@/i18n/routing";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { FloatingCTA } from "@/components/layout/FloatingCTA";
 import "../globals.css";
 
-const inter = Inter({
-  subsets: ["latin", "cyrillic"],
+const geist = localFont({
+  src: "../fonts/GeistVF.woff",
   variable: "--font-sans",
 });
 
@@ -54,15 +53,14 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
     <html lang={locale} className="scroll-smooth" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${inter.variable} min-h-screen font-sans antialiased`}
+        className={`${geist.variable} min-h-[100dvh] font-sans antialiased`}
       >
         <NextIntlClientProvider messages={messages}>
-          <div className="flex min-h-screen flex-col">
+          <div className="flex min-h-[100dvh] flex-col">
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
-          <FloatingCTA />
         </NextIntlClientProvider>
       </body>
     </html>

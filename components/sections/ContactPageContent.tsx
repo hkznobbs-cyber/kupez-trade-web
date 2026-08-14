@@ -20,16 +20,16 @@ export async function ContactPageContent() {
 
   return (
     <>
-      <section className="section-light relative py-16 md:py-20">
-        <div className="container mx-auto px-4">
+      <section className="section-light relative py-24 lg:py-32">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
             {emailChannels.map(({ key, email }) => (
               <div key={key} className="card-enterprise group">
-                <div className="icon-badge-dark mb-3 h-10 w-10 group-hover:border-accent-gold/40">
-                  <Mail className="h-5 w-5 text-ocean-surface" strokeWidth={1.5} />
+                <div className="icon-badge-dark mb-3 h-10 w-10 group-hover:border-emerald-400/40">
+                  <Mail className="h-5 w-5 text-emerald-400" strokeWidth={1.5} />
                 </div>
-                <div className="text-sm font-semibold text-studio-ink">{t(`channels.${key}.title`)}</div>
-                <div className="mt-1 text-xs text-slate-500">{t(`channels.${key}.description`)}</div>
+                <div className="text-sm font-semibold text-zinc-50">{t(`channels.${key}.title`)}</div>
+                <div className="mt-1 text-xs text-zinc-500">{t(`channels.${key}.description`)}</div>
                 <div className="mt-3">
                   <CopyEmailButtonClient
                     email={email}
@@ -45,24 +45,24 @@ export async function ContactPageContent() {
               rel="noopener noreferrer"
               className="card-enterprise group flex flex-col"
             >
-              <div className="icon-badge-dark mb-3 h-10 w-10 group-hover:border-accent-gold/40">
-                <Users className="h-5 w-5 text-ocean-surface" />
+              <div className="icon-badge-dark mb-3 h-10 w-10 group-hover:border-emerald-400/40">
+                <Users className="h-5 w-5 text-emerald-400" />
               </div>
-              <div className="text-sm font-semibold text-studio-ink">{t("community.title")}</div>
-              <div className="mt-2 text-xs text-slate-500">{t("community.action")}</div>
+              <div className="text-sm font-semibold text-zinc-50">{t("community.title")}</div>
+              <div className="mt-2 text-xs text-zinc-500">{t("community.action")}</div>
             </a>
           </div>
 
-          <div className="mt-12 rounded-xl border border-slate-200 bg-surface-muted p-6 md:p-8">
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-studio-ink">
-              <MapPin className="h-5 w-5 shrink-0 text-slate-500" aria-hidden />
+          <div className="mt-12 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-6 backdrop-blur-md md:p-8">
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-zinc-50">
+              <MapPin className="h-5 w-5 shrink-0 text-zinc-500" aria-hidden />
               {t("offices.title")}
             </h2>
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
               {offices.map(({ key, label, address }) => (
-                <div key={key} className="rounded-lg border border-slate-200 bg-white p-5 transition-all duration-300 ease-out hover:border-accent-gold/30">
-                  <div className="text-sm font-semibold text-studio-ink">{label}</div>
-                  <div className="mt-2 text-sm text-slate-600">{address}</div>
+                <div key={key} className="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5 transition-all duration-200 hover:border-zinc-700/80 hover:bg-zinc-900/60">
+                  <div className="text-sm font-semibold text-zinc-50">{label}</div>
+                  <div className="mt-2 text-sm text-zinc-400">{address}</div>
                 </div>
               ))}
             </div>
@@ -70,13 +70,13 @@ export async function ContactPageContent() {
         </div>
       </section>
 
-      <section className="section-muted relative py-16 md:py-20" id="contact-managers">
-        <div className="container mx-auto px-4">
+      <section className="section-muted relative py-24 lg:py-32" id="contact-managers">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="mx-auto max-w-2xl">
             <div className="mb-8 text-center">
-              <div className="gold-accent-line mx-auto mb-4" />
-              <h2 className="text-2xl font-bold text-slate-50 md:text-3xl">{t("formTitle")}</h2>
-              <div className="mt-3 text-slate-400">{t("formSubtitle")}</div>
+              <span className="mb-4 block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">{t("community.title")}</span>
+              <h2 className="mb-4 text-3xl font-semibold tracking-tight text-zinc-50 lg:text-4xl">{t("formTitle")}</h2>
+              <p className="mx-auto max-w-2xl text-base text-zinc-400">{t("formSubtitle")}</p>
             </div>
             <div className="form-panel-dark">
               <ContactForm id="contact-page-form" />

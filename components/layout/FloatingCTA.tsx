@@ -16,11 +16,11 @@ export function FloatingCTA() {
         className="float-cta-community group"
         aria-label={t("consultation")}
       >
-        <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-ocean-muted/30 ring-1 ring-ocean-muted/50 transition-all duration-300 ease-out group-hover:ring-accent-gold/40">
-          <MessageCircle className="h-4 w-4 text-slate-300" />
+        <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-800/30 ring-1 ring-zinc-800/50 transition-all duration-200 ease-out group-hover:ring-emerald-400/40">
+          <MessageCircle className="h-4 w-4 text-zinc-300" />
         </div>
         <div className="relative min-w-0">
-          <div className="whitespace-nowrap text-xs font-semibold text-slate-50 sm:text-sm">{t("consultation")}</div>
+          <div className="whitespace-nowrap text-xs font-semibold text-zinc-50 sm:text-sm">{t("consultation")}</div>
         </div>
       </a>
     </div>

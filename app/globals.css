@@ -4,20 +4,24 @@
 
 @layer base {
   :root {
-    --ocean-deep: #0b132b;
-    --ocean-surface: #1c2541;
-    --studio-white: #f8fafc;
-    --studio-ink: #0f172a;
-    --accent-gold: #c5a059;
-    --accent-amber: #d97706;
+    --ocean-deep: #09090b;
+    --ocean-surface: #18181b;
+    --studio-white: #fafafa;
+    --studio-ink: #fafafa;
+    --accent-gold: #34d399;
+    --accent-amber: #34d399;
   }
 
   * {
-    @apply border-slate-700/40;
+    @apply border-zinc-800/80;
   }
 
   body {
-    @apply bg-ocean-deep text-slate-100 antialiased;
+    @apply bg-zinc-950 text-zinc-50 antialiased;
+  }
+
+  ::selection {
+    @apply bg-emerald-400/30 text-zinc-50;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -26,11 +30,43 @@
     .flow-line-pulse {
       animation: none !important;
     }
+
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
-  /* ── Ambient depth: CSS gaussian blur gradients, 15–20s cycle ── */
+  .site-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
+  }
+
+  .premium-card {
+    @apply relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/40 backdrop-blur-md transition-all duration-200;
+  }
+
+  .premium-card:hover {
+    @apply border-zinc-700/80 bg-zinc-900/60;
+  }
+
+  .button-signal {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-50 px-5 py-2.5 text-sm font-medium text-zinc-950 shadow-sm transition-all duration-200 hover:bg-zinc-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950;
+  }
+
+  .button-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-2.5 text-sm font-medium text-zinc-200 transition-all duration-200 hover:bg-zinc-800 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950;
+  }
+
+  .image-shade {
+    background: linear-gradient(120deg, rgb(9 11 13 / 0.78) 0%, rgb(9 11 13 / 0.24) 70%), linear-gradient(to top, rgb(9 11 13 / 0.7), transparent 46%);
+  }
+
+  /* -- Ambient depth: CSS gaussian blur gradients, 15-20s cycle -- */
   .ambient-blob {
     position: absolute;
     border-radius: 50%;
@@ -42,7 +78,7 @@
   .ambient-blob-1 {
     width: 520px;
     height: 520px;
-    background: #1c2541;
+    background: #34d399;
     top: -12%;
     left: -8%;
     animation: mesh-drift-1 18s ease-in-out infinite;
@@ -51,7 +87,7 @@
   .ambient-blob-2 {
     width: 460px;
     height: 460px;
-    background: #243b6b;
+    background: #34d399;
     top: 22%;
     right: -12%;
     animation: mesh-drift-2 16s ease-in-out infinite;
@@ -60,7 +96,7 @@
   .ambient-blob-3 {
     width: 380px;
     height: 380px;
-    background: #1e3a5f;
+    background: #10b981;
     bottom: -6%;
     left: 22%;
     animation: mesh-drift-3 20s ease-in-out infinite;
@@ -69,54 +105,54 @@
   .ambient-blob-4 {
     width: 300px;
     height: 300px;
-    background: #2d3f5c;
+    background: #34d399;
     bottom: 12%;
     right: 12%;
     animation: mesh-drift-4 15s ease-in-out infinite;
     opacity: 0.16;
   }
 
-  /* ── Section surfaces ── */
+  /* -- Section surfaces -- */
   .section-navy {
-    @apply relative overflow-hidden bg-ocean-deep text-slate-100;
+    @apply relative overflow-hidden bg-zinc-950 text-zinc-50;
   }
 
   .section-light {
-    @apply relative overflow-hidden bg-studio-white text-studio-ink;
+    @apply relative overflow-hidden bg-zinc-950 text-zinc-50;
   }
 
   .section-muted {
-    @apply relative overflow-hidden bg-ocean-surface text-slate-100;
+    @apply relative overflow-hidden bg-zinc-900/50 text-zinc-50;
   }
 
   .gold-accent-line {
-    @apply h-px w-12 bg-accent-gold/40;
+    @apply h-px w-12 bg-emerald-400/40;
   }
 
-  /* ── Glassmorphism ── */
+  /* -- Glassmorphism -- */
   .glass-card {
-    @apply relative overflow-hidden rounded-xl border border-slate-800/80 bg-slate-900/80 p-6 backdrop-blur-md transition-all duration-300 ease-out;
+    @apply relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-6 backdrop-blur-md transition-all duration-200;
   }
 
   .glass-card:hover {
-    @apply -translate-y-1 border-accent-gold/40 shadow-lg shadow-ocean-deep/40;
+    @apply border-zinc-700/80 bg-zinc-900/60;
   }
 
   .glass-card-light {
-    @apply relative overflow-hidden rounded-xl border border-slate-200/70 bg-white/95 p-6 shadow-sm backdrop-blur-md transition-all duration-300 ease-out;
+    @apply relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-6 backdrop-blur-md transition-all duration-200;
   }
 
   .glass-card-light:hover {
-    @apply -translate-y-1 border-accent-gold/40 shadow-md;
+    @apply border-zinc-700/80 bg-zinc-900/60;
   }
 
   .glass-header {
     @apply sticky top-0 z-50 border-b border-slate-800/80 bg-slate-900/80 backdrop-blur-md;
   }
 
-  /* ── Service / enterprise cards ── */
+  /* -- Service / enterprise cards -- */
   .service-card {
-    @apply rounded-xl border border-slate-200/70 bg-white/95 p-6 shadow-sm backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-accent-gold/40 hover:shadow-md;
+    @apply rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-6 backdrop-blur-md transition-all duration-200 hover:border-zinc-700/80 hover:bg-zinc-900/60;
   }
 
   .card-enterprise {
@@ -131,7 +167,7 @@
     @apply pointer-events-none absolute -right-1 -top-3 select-none text-7xl font-bold leading-none tracking-tighter text-white/[0.03];
   }
 
-  /* ── Workflow connector lines ── */
+  /* -- Workflow connector lines -- */
   .flow-line-glow {
     @apply absolute left-[12.5%] right-[12.5%] top-[4.5rem] hidden h-px lg:block;
     background: linear-gradient(
@@ -147,30 +183,30 @@
 
   .flow-line-pulse {
     @apply absolute left-[12.5%] right-[12.5%] top-[4.5rem] hidden h-px lg:block;
-    background: linear-gradient(90deg, transparent, #243b6b, #2d3f5c, #1c2541, transparent);
+    background: linear-gradient(90deg, transparent, #3f3f46, #27272a, #18181b, transparent);
     background-size: 300% 100%;
     animation: flow-pulse 5s ease-in-out infinite;
     opacity: 0.25;
   }
 
-  /* ── Buttons ── */
+  /* -- Buttons -- */
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg border border-accent-gold/30 bg-ocean-surface px-6 py-2.5 text-sm font-semibold text-slate-100 transition-all duration-300 ease-out hover:border-accent-gold/45 hover:bg-ocean-muted;
+    @apply inline-flex items-center justify-center rounded-xl bg-zinc-50 px-5 py-2.5 text-sm font-medium text-zinc-950 shadow-sm transition-all duration-200 hover:bg-zinc-200 active:scale-[0.97];
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-studio-ink transition-all duration-300 ease-out hover:border-accent-gold/40;
+    @apply inline-flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-2.5 text-sm font-medium text-zinc-200 transition-all duration-200 hover:bg-zinc-800 active:scale-[0.97];
   }
 
   .btn-on-dark {
-    @apply inline-flex items-center justify-center rounded-lg bg-studio-white px-6 py-2.5 text-sm font-semibold text-studio-ink shadow-md transition-all duration-300 ease-out hover:bg-slate-100;
+    @apply inline-flex items-center justify-center rounded-xl bg-zinc-50 px-5 py-2.5 text-sm font-medium text-zinc-950 shadow-sm transition-all duration-200 hover:bg-zinc-200 active:scale-[0.97];
   }
 
   .btn-outline-gold {
-    @apply inline-flex items-center justify-center rounded-lg border border-accent-gold/35 bg-transparent px-6 py-2.5 text-sm font-semibold text-slate-200 transition-all duration-300 ease-out hover:border-accent-gold/50 hover:bg-white/[0.04];
+    @apply inline-flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-2.5 text-sm font-medium text-zinc-200 transition-all duration-200 hover:bg-zinc-800 active:scale-[0.97];
   }
 
-  /* ── Floating CTA ── */
+  /* -- Floating CTA -- */
   .float-cta-card {
     @apply relative flex max-w-[calc(100vw-1.5rem)] min-w-[52px] items-center gap-2.5 overflow-hidden rounded-lg border px-3 py-2.5 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ocean-deep sm:px-4 sm:py-3;
   }
@@ -179,14 +215,14 @@
     @apply float-cta-card border-ocean-muted/60 bg-ocean-deep/90 text-slate-100 shadow-lg shadow-ocean-deep/50 hover:border-accent-gold/40;
   }
 
-  /* ── Tags (accent ≤5% visual weight) ── */
+  /* -- Tags (accent ≤5% visual weight) -- */
   .accent-tag {
-    @apply inline-block rounded border border-accent-gold/25 bg-accent-gold/[0.06] px-3 py-1 text-xs font-medium uppercase tracking-widest text-accent-gold/80;
+    @apply mb-4 block text-xs font-mono uppercase tracking-[0.2em] text-zinc-400;
   }
 
   .hero-vignette {
     @apply pointer-events-none absolute inset-0;
-    background: radial-gradient(ellipse at center, transparent 0%, #0b132b 70%);
+    background: radial-gradient(ellipse at center, transparent 0%, #09090b 70%);
   }
 
   .hero-divider {
@@ -194,11 +230,11 @@
   }
 
   .form-panel-dark {
-    @apply rounded-xl border border-white/[0.08] bg-white/[0.04] p-6 backdrop-blur-md transition-all duration-300 ease-out md:p-8;
+    @apply rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-6 backdrop-blur-md transition-all duration-200 md:p-8;
   }
 
   .icon-badge-dark {
-    @apply flex items-center justify-center rounded-lg border border-accent-gold/20 bg-accent-gold/[0.06] transition-colors duration-300 ease-out;
+    @apply flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 text-emerald-400 transition-colors duration-200;
   }
 
   .icon-badge-muted {
@@ -206,11 +242,11 @@
   }
 
   .service-bento-card {
-    @apply relative overflow-hidden rounded-2xl border border-slate-800/80 bg-[#0f172a]/70 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-accent-gold/40 hover:shadow-lg hover:shadow-accent-gold/10;
+    @apply relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/40 backdrop-blur-md transition-all duration-200 hover:border-zinc-700/80 hover:bg-zinc-900/60;
   }
 
   .tech-panel {
-    @apply relative flex min-h-[220px] w-full items-center justify-center overflow-hidden rounded-xl border border-ocean-muted/50 bg-ocean-deep/90 p-4 md:min-h-[240px] md:p-6;
+    @apply relative flex min-h-[220px] w-full items-center justify-center overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-950 p-4 md:min-h-[240px] md:p-6;
   }
 
   .radar-ring {
@@ -235,7 +271,7 @@
   }
 
   .risk-visual {
-    @apply relative h-[210px] overflow-hidden border border-slate-800/80 bg-[#0b132b]/80 transition-all duration-300 ease-out sm:h-[230px];
+    @apply relative h-[210px] overflow-hidden border border-slate-800/80 bg-[#09090b]/80 transition-all duration-300 ease-out sm:h-[230px];
   }
 
   .risk-radar-grid {
@@ -284,7 +320,7 @@
   }
 
   .legal-stamp {
-    @apply flex aspect-square w-32 flex-col items-center justify-center rounded-full border border-dashed border-accent-gold/60 bg-slate-950/60 text-center shadow-[inset_0_0_0_5px_rgba(197,160,89,0.06),0_0_26px_rgba(197,160,89,0.08)] transition-all duration-300 ease-out sm:w-36;
+    @apply flex aspect-square w-32 flex-col items-center justify-center rounded-full border border-dashed border-accent-gold/60 bg-slate-950/60 text-center shadow-[inset_0_0_0_5px_rgba(52, 211, 153,0.06),0_0_26px_rgba(52, 211, 153,0.08)] transition-all duration-300 ease-out sm:w-36;
   }
 
   .customs-release-glow {
@@ -298,13 +334,13 @@
 
   .workflow-connection-light {
     @apply pointer-events-none absolute left-0 right-0 top-[4.5rem] hidden h-px lg:block;
-    background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.55), rgba(52, 211, 153, 0.35), transparent);
+    background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.55), rgba(52, 211, 153, 0.35), transparent);
     background-size: 200% 100%;
     animation: flow-shift 6s ease-in-out infinite;
   }
 
   .workflow-number {
-    @apply relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-slate-700/80 bg-[#0b132b] text-sm text-slate-400 transition-all duration-300 ease-out group-hover:border-accent-gold/60 group-hover:text-accent-gold group-hover:shadow-[0_0_24px_rgba(197,160,89,0.2)];
+    @apply relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-slate-700/80 bg-[#09090b] text-sm text-slate-400 transition-all duration-300 ease-out group-hover:border-accent-gold/60 group-hover:text-accent-gold group-hover:shadow-[0_0_24px_rgba(52, 211, 153,0.2)];
   }
 }
 

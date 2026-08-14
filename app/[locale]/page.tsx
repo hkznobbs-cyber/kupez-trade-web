@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { Hero } from "@/components/sections/Hero";
+import { ProofStrip } from "@/components/sections/ProofStrip";
 import { Workflow } from "@/components/sections/Workflow";
 import { RiskSolutionBento } from "@/components/sections/RiskSolutionBento";
 import { Capabilities } from "@/components/sections/Capabilities";
@@ -15,9 +16,10 @@ export default function HomePage({ params: { locale } }: Props) {
   return (
     <>
       <Hero />
+      <ProofStrip />
+      <Capabilities />
       <RiskSolutionBento />
       <Workflow />
-      <Capabilities />
       <ContactManagersSection />
     </>
   );

@@ -31,8 +31,8 @@ export function ServiceBentoCard({
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="relative overflow-hidden rounded-xl border border-slate-800/80 bg-slate-900/60 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-amber-500/40 hover:shadow-lg hover:shadow-amber-500/10"
+      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      className="relative overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-900/60 backdrop-blur-md transition-all duration-200 ease-out hover:-translate-y-1 hover:border-emerald-400/40 hover:shadow-lg hover:shadow-emerald-400/10"
     >
       <div
         className={cn(
@@ -42,17 +42,17 @@ export function ServiceBentoCard({
       >
         <div className={cn("flex flex-col justify-center", reversed ? "lg:order-2" : "")}>
           <div className="mb-3 flex items-center gap-3">
-            <span className="text-xs font-semibold uppercase tracking-widest text-accent-gold/70">
+            <span className="text-xs font-semibold uppercase tracking-widest text-emerald-400/70">
               {stepNum}
             </span>
-            <div className="h-px flex-1 bg-gradient-to-r from-accent-gold/30 to-transparent" />
+            <div className="h-px flex-1 bg-gradient-to-r from-emerald-400/30 to-transparent" />
           </div>
-          <h2 className="text-xl font-bold text-slate-50 md:text-2xl">{title}</h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-400 md:text-base">{description}</p>
+          <h2 className="text-xl font-bold text-zinc-50 md:text-2xl">{title}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400 md:text-base">{description}</p>
           <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {features.map((feature) => (
-              <li key={feature} className="flex items-start gap-2 text-sm text-slate-300">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-gold/70" aria-hidden />
+              <li key={feature} className="flex items-start gap-2 text-sm text-zinc-300">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400/70" aria-hidden />
                 <span>{feature}</span>
               </li>
             ))}
