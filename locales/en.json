@@ -18,11 +18,15 @@
     "eyebrow": "Kupez Trade",
     "title": "Making China accessible for every business",
     "subtitle": "Optimizing China for your business",
-    "description": "We help businesses find reliable factories in China, verify suppliers, arrange compliant imports, and process white-label payments.",
-    "cta": "Free consultation",
-    "explore": "See how we protect your supply chain",
+    "description": "We help businesses find reliable factories in China, verify suppliers, arrange compliant imports, and make transparent B2B payments.",
+    "cta": "Message us on Telegram",
+    "explore": "Message us on Telegram",
     "imageAlt": "Shipping containers and cargo operations at a seaport",
     "imageCaption": "China to Russia supply chain operations",
+    "routeLabel": "Trade route",
+    "routeFrom": "Moscow",
+    "routeTo": "China",
+    "routeStatus": "Maritime hub · monitored",
     "signals": {
       "audit": "Supplier verification",
       "customs": "Compliant customs",
@@ -111,17 +115,27 @@
     "eyebrow": "Services",
     "title": "Four Core Services",
     "subtitle": "Consulting, verification, Russia OOO B2B settlement, and compliant customs",
+    "request": "Discuss your case",
+    "expand": "View details",
+    "collapse": "Collapse",
+    "visuals": { "consulting": "Field audit", "logistics": "Warehouse logistics" },
+    "details": {
+      "consulting": "A closed-door working session: product brief, factory criteria, and the next decision-ready step.",
+      "legal": "A clear view of cost, VAT, lead times, and the control points that keep a cross-border deal on track.",
+      "customs": "A Russian-language document pack: contract, VAT invoice, customs declaration, and conformity evidence.",
+      "logistics": "We coordinate receiving, storage, and dispatch so the shipment reaches your warehouse without surprises."
+    },
     "items": {
       "consulting": {
         "title": "China Market Consulting & Product Selection",
         "description": "Market analysis, factory sourcing, and procurement strategy tailored to your Russia business."
       },
       "legal": {
-        "title": "Russia OOO B2B Settlement & 20% NDS",
-        "description": "B2B contracts with our Russian OOO, ruble payments, and NDS invoices - mitigating FX and tax risks."
+        "title": "Russia OOO B2B Settlement & 20% VAT",
+        "description": "B2B contracts with our Russian OOO, ruble payments, and VAT invoices - mitigating FX and tax risks."
       },
       "customs": {
-        "title": "EAC/OTTS Compliant White Customs",
+        "title": "EAC/OTTS-Compliant Customs Clearance",
         "description": "Legal customs clearance, EAC/OTTS certification, and full permit documentation."
       },
       "logistics": {
@@ -238,8 +252,8 @@
         "stampHover": "OOO «Kupets Trade» - contract approved"
       },
       "customs": {
-        "passTitle": "Clearance pass",
-        "passHover": "White customs · 100% legal pass"
+        "passTitle": "Customs clearance",
+        "passHover": "Compliant process · complete document trail"
       },
       "logistics": {
         "nodeWarehouseCn": "CN warehouse",
@@ -348,8 +362,6 @@
     "namePlaceholder": "Example LLC or John Smith",
     "email": "Email",
     "emailPlaceholder": "your@company.com",
-    "phone": "Phone / Telegram",
-    "phonePlaceholder": "+7 or +86",
     "category": "Topic",
     "categoryPlaceholder": "Select topic",
     "categories": {
@@ -386,11 +398,20 @@
     "copied": "Copied!"
   },
   "floatingCta": {
-    "consultation": "Free consultation"
+    "consultation": "Message us on Telegram"
   },
   "common": {
     "learnMore": "Learn more",
     "contactUs": "Contact us",
     "getConsultation": "Get consultation"
+  },
+  "sceneGallery": {
+    "eyebrow": "In the field",
+    "title": "Every shipment starts with real control",
+    "subtitle": "See the environments where we verify production and build the logistics chain.",
+    "items": {
+      "factory": { "title": "Production and inspection", "caption": "On-site factory verification in China", "alt": "Production line and cargo equipment" },
+      "yard": { "title": "Port and loading", "caption": "Document control before dispatch", "alt": "Container terminal at a seaport" }
+    }
   }
 }

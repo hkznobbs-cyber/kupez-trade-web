@@ -32,7 +32,7 @@ export function ServiceBentoCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="relative overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-900/60 backdrop-blur-md transition-all duration-200 ease-out hover:-translate-y-1 hover:border-emerald-400/40 hover:shadow-lg hover:shadow-emerald-400/10"
+      className="premium-card group"
     >
       <div
         className={cn(
@@ -42,17 +42,17 @@ export function ServiceBentoCard({
       >
         <div className={cn("flex flex-col justify-center", reversed ? "lg:order-2" : "")}>
           <div className="mb-3 flex items-center gap-3">
-            <span className="text-xs font-semibold uppercase tracking-widest text-emerald-400/70">
+            <span className="text-xs font-semibold uppercase tracking-widest text-sky-700">
               {stepNum}
             </span>
-            <div className="h-px flex-1 bg-gradient-to-r from-emerald-400/30 to-transparent" />
+            <div className="h-px flex-1 bg-slate-200" />
           </div>
-          <h2 className="text-xl font-bold text-zinc-50 md:text-2xl">{title}</h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400 md:text-base">{description}</p>
+          <h2 className="text-xl font-semibold text-slate-900 md:text-2xl">{title}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 md:text-base">{description}</p>
           <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {features.map((feature) => (
-              <li key={feature} className="flex items-start gap-2 text-sm text-zinc-300">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400/70" aria-hidden />
+              <li key={feature} className="flex items-start gap-2 text-sm text-slate-600">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" aria-hidden />
                 <span>{feature}</span>
               </li>
             ))}

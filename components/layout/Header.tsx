@@ -3,7 +3,8 @@
 import { useTranslations, useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
-import { Menu, X } from "lucide-react";
+import { Clock3, Menu, Send, X } from "lucide-react";
+import { CONTACT } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 
@@ -28,14 +29,14 @@ export function Header() {
   ] as const;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto flex h-[72px] items-center justify-between px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-slate-700 bg-[var(--color-brand-primary)] text-white">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6 lg:px-8">
         <Link href="/" className="group flex flex-col">
-          <span className="text-lg font-semibold tracking-tight text-zinc-50">
+          <span className="text-lg font-semibold tracking-tight text-white">
             {brand("primary")}
-            <span className="ml-1 font-normal text-zinc-400">{brand("secondary")}</span>
+            <span className="ml-1 font-normal text-slate-300">{brand("secondary")}</span>
           </span>
-          <span className="h-px w-0 bg-emerald-400/60 transition-all duration-200 ease-out group-hover:w-full" />
+          <span className="h-px w-0 bg-[var(--color-brand-accent)] transition-all duration-200 ease-out group-hover:w-full" />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -56,7 +57,9 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-0.5 rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-0.5 sm:flex">
+          <span className="hidden items-center gap-1.5 text-[11px] text-slate-300 xl:flex"><Clock3 className="h-3.5 w-3.5 text-sky-400" />{CONTACT.hours}</span>
+          <a href={CONTACT.telegram.community.url} target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="hidden items-center gap-1.5 text-xs font-medium text-slate-200 transition-colors hover:text-white sm:flex"><Send className="h-3.5 w-3.5 text-sky-400" />Telegram</a>
+          <div className="hidden items-center gap-0.5 rounded-xl border border-slate-700 bg-[var(--color-brand-primary)] p-0.5 sm:flex">
             {routing.locales.map((locale) => (
               <Link
                 key={locale}
@@ -65,8 +68,8 @@ export function Header() {
                 className={cn(
                   "rounded-full px-2.5 py-1 text-xs font-semibold transition-all",
                   currentLocale === locale
-                    ? "bg-zinc-800 text-zinc-50"
-                    : "text-zinc-500 hover:text-zinc-300"
+                    ? "bg-[var(--color-surface)] text-[var(--color-text-primary)]"
+                    : "text-slate-300 hover:text-white"
                 )}
               >
                 {localeLabels[locale]}
@@ -87,7 +90,7 @@ export function Header() {
 
       <nav
         className={cn(
-          "border-t border-zinc-800/80 bg-zinc-900/95 px-4 py-4 backdrop-blur-xl md:hidden",
+          "border-t border-slate-700 bg-[var(--color-brand-primary)] px-4 py-4 md:hidden",
           !mobileOpen && "hidden"
         )}
         aria-hidden={!mobileOpen}

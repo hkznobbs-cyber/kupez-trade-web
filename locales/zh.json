@@ -19,10 +19,14 @@
     "title": "让中国制造触手可及",
     "subtitle": "为企业优化中国供应链",
     "description": "帮助企业对接中国优质源头工厂，提供实地验厂、正规双向清关与俄罗斯 ООО 本土公对公结算（20% NDS 增值税发票）。",
-    "cta": "免费咨询",
-    "explore": "查看我们如何保护供应链",
+    "cta": "通过 Telegram 快速沟通",
+    "explore": "通过 Telegram 快速沟通",
     "imageAlt": "港口集装箱与货运作业",
     "imageCaption": "中国至俄罗斯供应链运营",
+    "routeLabel": "贸易路线",
+    "routeFrom": "莫斯科",
+    "routeTo": "中国",
+    "routeStatus": "国际海运枢纽 · 全程可控",
     "signals": {
       "audit": "供应商核验",
       "customs": "正规清关",
@@ -111,6 +115,16 @@
     "eyebrow": "核心服务",
     "title": "四大核心服务",
     "subtitle": "咨询、验厂、俄罗斯 ООО 公对公结算与正规清关",
+    "request": "讨论您的需求",
+    "expand": "查看详情",
+    "collapse": "收起",
+    "visuals": { "consulting": "现场核验", "logistics": "仓储物流" },
+    "details": {
+      "consulting": "闭门工作会议：梳理产品规格、工厂筛选标准与下一步可执行方案。",
+      "legal": "清晰呈现成本、NDS、交期和关键控制节点，让跨境交易可被管理。",
+      "customs": "提供俄语单证包：合同、NDS 发票、报关单与合规证明。",
+      "logistics": "统筹收货、仓储和发运，让货物稳定抵达您的仓库。"
+    },
     "items": {
       "consulting": {
         "title": "中国市场咨询与选品",
@@ -197,7 +211,7 @@
       },
       "customs": {
         "title": "报关清关与强制认证",
-        "description": "白关报关、商品归类、EAC 与 OTTS 认证及许可文件。",
+        "description": "合规报关、商品归类、EAC 与 OTTS 认证及许可文件。",
         "features": {
           "0": "关税测算与完税价格优化",
           "1": "EAC 与 OTTS 全套认证",
@@ -238,8 +252,8 @@
         "stampHover": "ООО 合同已批准"
       },
       "customs": {
-        "passTitle": "白关通行证",
-        "passHover": "正规白关 · 100% 合法通行"
+        "passTitle": "合规清关",
+        "passHover": "正规清关 · 全程合法"
       },
       "logistics": {
         "nodeWarehouseCn": "中国仓",
@@ -348,8 +362,6 @@
     "namePlaceholder": "某某有限公司或张三",
     "email": "电子邮箱",
     "emailPlaceholder": "name@company.com",
-    "phone": "电话或 Telegram",
-    "phonePlaceholder": "+86 138 0000 0000",
     "category": "咨询主题",
     "categoryPlaceholder": "请选择主题",
     "categories": {
@@ -386,11 +398,20 @@
     "copied": "已复制"
   },
   "floatingCta": {
-    "consultation": "免费咨询"
+    "consultation": "通过 Telegram 沟通"
   },
   "common": {
     "learnMore": "了解更多",
     "contactUs": "联系我们",
     "getConsultation": "免费咨询"
+  },
+  "sceneGallery": {
+    "eyebrow": "现场实况",
+    "title": "每一票货物，都从真实管控开始",
+    "subtitle": "展示我们核验生产、搭建物流链路的真实场景。",
+    "items": {
+      "factory": { "title": "生产与验厂", "caption": "中国工厂现场核验", "alt": "生产线与货运设备" },
+      "yard": { "title": "港口与装运", "caption": "出运前的单证核验", "alt": "海港集装箱码头" }
+    }
   }
 }

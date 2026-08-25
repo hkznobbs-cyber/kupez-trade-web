@@ -18,8 +18,7 @@ export async function Footer() {
   ] as const;
 
   return (
-    <footer className="relative overflow-hidden border-t border-zinc-800/80 bg-zinc-950">
-      <div className="site-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden />
+    <footer className="relative overflow-hidden border-t border-slate-800 bg-[var(--color-brand-primary)] text-white">
       <div className="max-w-7xl relative mx-auto px-6 lg:px-8 py-14">
         <div className="grid gap-10 md:grid-cols-3">
           <div>

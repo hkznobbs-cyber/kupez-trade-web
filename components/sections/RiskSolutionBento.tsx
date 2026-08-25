@@ -22,13 +22,11 @@ export function RiskSolutionBento({ compact = false, className }: RiskSolutionBe
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="risk-solutions" className={cn("relative overflow-hidden border-b border-zinc-800/80 bg-zinc-900", className)}>
-      <div className="site-grid pointer-events-none absolute inset-0 opacity-35" aria-hidden />
+    <section id="risk-solutions" className={cn("surface-muted-band relative overflow-hidden border-b border-slate-200 bg-slate-100 text-slate-900", className)}>
       <div className={cn("max-w-7xl relative mx-auto px-6 lg:px-8", compact ? "py-24 lg:py-32" : "py-24 lg:py-32")}>
         <div className="max-w-3xl">
-          <span className="mb-4 block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">{t("riskLabel")}</span>
-          <h2 className="mb-4 text-3xl font-semibold tracking-tight text-zinc-50 lg:text-4xl">{t("title")}</h2>
-          <p className="max-w-2xl text-base text-zinc-400">{t("subtitle")}</p>
+          <h2 className="mb-4 text-3xl font-semibold tracking-[-0.02em] text-slate-900 lg:text-4xl">{t("title")}</h2>
+          <p className="max-w-2xl text-base text-slate-600">{t("subtitle")}</p>
         </div>
 
         <div className="mt-12 grid gap-3 lg:grid-cols-12">
@@ -40,27 +38,27 @@ export function RiskSolutionBento({ compact = false, className }: RiskSolutionBe
                 initial={reduceMotion ? false : { opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: reduceMotion ? 0 : index * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                transition={reduceMotion ? { duration: 0.18 } : { type: "spring", stiffness: 240, damping: 28, mass: 0.8, delay: index * 0.04 }}
                 className={cn("premium-card min-h-[330px] p-6 sm:p-8", risk.className)}
               >
                 <div className="flex h-full flex-col">
                   <div className="flex items-start justify-between gap-5">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 text-emerald-400">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-sky-600">
                       <Icon className="h-5 w-5" strokeWidth={1.5} />
                     </span>
-                    <span className="text-2xl font-semibold tracking-tight text-emerald-400 md:text-3xl">{risk.value}</span>
+                    <span className="text-2xl font-semibold tracking-tight text-sky-600 md:text-3xl">{risk.value}</span>
                   </div>
 
                   <div className="mt-12 grid gap-7 sm:grid-cols-2 sm:gap-10">
                     <div>
-                      <p className="text-xs font-medium text-zinc-500">{t("riskLabel")}</p>
-                      <h3 className="mt-2 text-xl font-semibold text-zinc-100 md:text-2xl">{t(`items.${risk.key}.title`)}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-zinc-400">{t(`items.${risk.key}.problem`)}</p>
+                      <p className="text-xs font-medium text-slate-500">{t("riskLabel")}</p>
+                      <h3 className="mt-2 text-xl font-semibold text-slate-900 md:text-2xl">{t(`items.${risk.key}.title`)}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600">{t(`items.${risk.key}.problem`)}</p>
                     </div>
-                    <div className="border-l border-zinc-800/80 pl-5 sm:pl-7">
-                      <p className="text-xs font-medium text-emerald-400">{t("solutionLabel")}</p>
-                      <h4 className="mt-2 text-base font-semibold text-zinc-100">{t(`items.${risk.key}.solutionTitle`)}</h4>
-                      <p className="mt-3 text-sm leading-relaxed text-zinc-400">{t(`items.${risk.key}.solution`)}</p>
+                    <div className="border-l border-slate-200 pl-5 sm:pl-7">
+                      <p className="text-xs font-medium text-sky-700">{t("solutionLabel")}</p>
+                      <h4 className="mt-2 text-base font-semibold text-slate-900">{t(`items.${risk.key}.solutionTitle`)}</h4>
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600">{t(`items.${risk.key}.solution`)}</p>
                     </div>
                   </div>
                 </div>

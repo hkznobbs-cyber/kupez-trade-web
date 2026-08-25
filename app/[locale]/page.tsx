@@ -5,6 +5,7 @@ import { Workflow } from "@/components/sections/Workflow";
 import { RiskSolutionBento } from "@/components/sections/RiskSolutionBento";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { ContactManagersSection } from "@/components/sections/ContactManagersSection";
+import { SceneGallery } from "@/components/sections/SceneGallery";
 
 type Props = {
   params: { locale: string };
@@ -17,6 +18,7 @@ export default function HomePage({ params: { locale } }: Props) {
     <>
       <Hero />
       <ProofStrip />
+      <SceneGallery />
       <Capabilities />
       <RiskSolutionBento />
       <Workflow />

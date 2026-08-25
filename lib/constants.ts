@@ -8,6 +8,7 @@ export const COMPANY = {
 } as const;
 
 export const CONTACT = {
+  hours: "Пн–Пт, 09:00–19:00 (МСК)",
   emails: {
     commercial: {
       email: "ig@kupez.company",

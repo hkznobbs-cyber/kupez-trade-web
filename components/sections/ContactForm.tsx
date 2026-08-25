@@ -19,7 +19,6 @@ const categoryValues = [
 type FormData = {
   name: string;
   email: string;
-  phone?: string;
   category: FormCategory;
   message: string;
 };
@@ -36,7 +35,6 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
   const schema = z.object({
     name: z.string().min(1, t("errors.nameRequired")),
     email: z.string().email(t("errors.emailInvalid")),
-    phone: z.string().optional(),
     category: z.enum(categoryValues, {
       message: t("errors.categoryRequired"),
     }),
@@ -59,7 +57,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
     const mailto = `mailto:${recipient}?subject=${encodeURIComponent(
       `[${t("mailSubjectBrand")}] ${topic} - ${data.name}`
     )}&body=${encodeURIComponent(
-      `${t("name")}: ${data.name}\n${t("email")}: ${data.email}\n${t("phone")}: ${data.phone ?? "-"}\n${t("category")}: ${topic}\n\n${data.message}`
+      `${t("name")}: ${data.name}\n${t("email")}: ${data.email}\n${t("category")}: ${topic}\n\n${data.message}`
     )}`;
     window.location.href = mailto;
     setSubmitted(true);
@@ -68,7 +66,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 transition-all duration-200 ease-out focus:border-emerald-400/60 focus:outline-none focus:ring-2 focus:ring-emerald-400/15";
+    "w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 ease-out focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20";
 
   return (
     <form
@@ -77,7 +75,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
       className={cn("space-y-5", className)}
     >
       {submitted && (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/[0.08] px-4 py-3 text-sm text-emerald-300">
+        <div className="flex items-center gap-2 rounded-lg border border-sky-200 bg-sky-100 px-4 py-3 text-sm text-sky-800">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           {t("success")}
         </div>
@@ -85,7 +83,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
 
       <div className="grid gap-5 md:grid-cols-2">
         <div>
-          <label htmlFor={`${id}-name`} className="mb-1.5 block text-sm font-medium text-zinc-300">
+          <label htmlFor={`${id}-name`} className="mb-1.5 block text-sm font-medium text-slate-700">
             {t("name")}
           </label>
           <input
@@ -99,7 +97,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
           )}
         </div>
         <div>
-          <label htmlFor={`${id}-email`} className="mb-1.5 block text-sm font-medium text-zinc-300">
+          <label htmlFor={`${id}-email`} className="mb-1.5 block text-sm font-medium text-slate-700">
             {t("email")}
           </label>
           <input
@@ -115,20 +113,9 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
         </div>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div>
         <div>
-          <label htmlFor={`${id}-phone`} className="mb-1.5 block text-sm font-medium text-zinc-300">
-            {t("phone")}
-          </label>
-          <input
-            id={`${id}-phone`}
-            {...register("phone")}
-            placeholder={t("phonePlaceholder")}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label htmlFor={`${id}-category`} className="mb-1.5 block text-sm font-medium text-zinc-300">
+          <label htmlFor={`${id}-category`} className="mb-1.5 block text-sm font-medium text-slate-700">
             {t("category")}
           </label>
           <select
@@ -150,7 +137,7 @@ export function ContactForm({ className, id = "contact" }: ContactFormProps) {
       </div>
 
       <div>
-        <label htmlFor={`${id}-message`} className="mb-1.5 block text-sm font-medium text-zinc-300">
+        <label htmlFor={`${id}-message`} className="mb-1.5 block text-sm font-medium text-slate-700">
           {t("message")}
         </label>
         <textarea

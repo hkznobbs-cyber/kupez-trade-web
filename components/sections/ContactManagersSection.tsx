@@ -16,8 +16,7 @@ export function ContactManagersSection() {
   const t = useTranslations("contactManagers");
 
   return (
-    <section className="relative overflow-hidden bg-zinc-900 py-24 lg:py-32" id="contact-managers">
-      <div className="pointer-events-none absolute -bottom-32 left-1/4 h-96 w-96 rounded-full bg-emerald-400/[0.05] blur-[120px]" aria-hidden />
+    <section className="surface-dark-band relative overflow-hidden bg-[var(--color-brand-primary)] py-24 text-white lg:py-32" id="contact-managers">
       <div className="max-w-7xl relative mx-auto px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="mb-4 block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">{t("community.title")}</span>
