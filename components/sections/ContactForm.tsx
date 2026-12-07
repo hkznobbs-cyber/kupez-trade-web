@@ -1,161 +1,106 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { cn } from "@/lib/utils";
-import { Send, CheckCircle2 } from "lucide-react";
-import { getFormRecipientEmail, type FormCategory } from "@/lib/constants";
+import { useTranslations } from "next-intl";
+import { FORM_CATEGORIES, getFormRecipientEmail, type FormCategory } from "@/lib/constants";
 
-const categoryValues = [
-  "consulting",
-  "supplierVerification",
-  "customsNds",
-  "press",
-] as const satisfies readonly FormCategory[];
+const field =
+  "w-full border-b border-ink/25 bg-transparent py-3 text-[15px] text-ink outline-none transition-colors duration-500 ease-out-expo placeholder:text-ink-muted/80 focus:border-gold";
 
-type FormData = {
-  name: string;
-  email: string;
-  category: FormCategory;
-  message: string;
-};
+const categories = [...FORM_CATEGORIES] as [FormCategory, ...FormCategory[]];
 
-type ContactFormProps = {
-  className?: string;
-  id?: string;
-};
-
-export function ContactForm({ className, id = "contact" }: ContactFormProps) {
-  const t = useTranslations("form");
-  const [submitted, setSubmitted] = useState(false);
+export function ContactForm() {
+  const t = useTranslations("contact.form");
+  const [opened, setOpened] = useState(false);
 
   const schema = z.object({
-    name: z.string().min(1, t("errors.nameRequired")),
-    email: z.string().email(t("errors.emailInvalid")),
-    category: z.enum(categoryValues, {
-      message: t("errors.categoryRequired"),
-    }),
-    message: z.string().min(1, t("errors.messageRequired")),
+    name: z.string().trim().min(1, t("errors.name")),
+    email: z.string().trim().email(t("errors.email")),
+    category: z.enum(categories),
+    message: z.string().trim().min(1, t("errors.message")),
   });
+
+  type FormData = z.infer<typeof schema>;
 
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
-    reset,
+    formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { category: "consulting" },
+    defaultValues: { category: "consulting", name: "", email: "", message: "" },
   });
 
-  const onSubmit = async (data: FormData) => {
+  const onSubmit = (data: FormData) => {
     const recipient = getFormRecipientEmail(data.category);
     const topic = t(`categories.${data.category}`);
     const mailto = `mailto:${recipient}?subject=${encodeURIComponent(
-      `[${t("mailSubjectBrand")}] ${topic} - ${data.name}`
+      `[${t("subjectBrand")}] ${topic} — ${data.name}`
     )}&body=${encodeURIComponent(
       `${t("name")}: ${data.name}\n${t("email")}: ${data.email}\n${t("category")}: ${topic}\n\n${data.message}`
     )}`;
     window.location.href = mailto;
-    setSubmitted(true);
-    reset();
-    setTimeout(() => setSubmitted(false), 5000);
+    setOpened(true);
   };
 
-  const inputClass =
-    "w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 ease-out focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20";
-
   return (
-    <form
-      id={id}
-      onSubmit={handleSubmit(onSubmit)}
-      className={cn("space-y-5", className)}
-    >
-      {submitted && (
-        <div className="flex items-center gap-2 rounded-lg border border-sky-200 bg-sky-100 px-4 py-3 text-sm text-sky-800">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-8">
+      {opened ? (
+        <p role="status" className="label text-gold">
           {t("success")}
-        </div>
-      )}
-
-      <div className="grid gap-5 md:grid-cols-2">
-        <div>
-          <label htmlFor={`${id}-name`} className="mb-1.5 block text-sm font-medium text-slate-700">
-            {t("name")}
-          </label>
-          <input
-            id={`${id}-name`}
-            {...register("name")}
-            placeholder={t("namePlaceholder")}
-            className={cn(inputClass, errors.name && "border-red-400")}
-          />
-          {errors.name && (
-            <div className="mt-1 text-xs text-red-400">{errors.name.message}</div>
-          )}
-        </div>
-        <div>
-          <label htmlFor={`${id}-email`} className="mb-1.5 block text-sm font-medium text-slate-700">
-            {t("email")}
-          </label>
-          <input
-            id={`${id}-email`}
-            type="email"
-            {...register("email")}
-            placeholder={t("emailPlaceholder")}
-            className={cn(inputClass, errors.email && "border-red-400")}
-          />
-          {errors.email && (
-            <div className="mt-1 text-xs text-red-400">{errors.email.message}</div>
-          )}
-        </div>
-      </div>
-
-      <div>
-        <div>
-          <label htmlFor={`${id}-category`} className="mb-1.5 block text-sm font-medium text-slate-700">
-            {t("category")}
-          </label>
-          <select
-            id={`${id}-category`}
-            {...register("category")}
-            className={cn(inputClass, errors.category && "border-red-400")}
-          >
-            <option value="">{t("categoryPlaceholder")}</option>
-            {categoryValues.map((val) => (
-              <option key={val} value={val}>
-                {t(`categories.${val}`)}
-              </option>
-            ))}
-          </select>
-          {errors.category && (
-            <div className="mt-1 text-xs text-red-400">{errors.category.message}</div>
-          )}
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor={`${id}-message`} className="mb-1.5 block text-sm font-medium text-slate-700">
-          {t("message")}
+        </p>
+      ) : null}
+      <div className="grid gap-8 md:grid-cols-2">
+        <label className="block">
+          <span className="label text-ink-muted">{t("name")}</span>
+          <input {...register("name")} placeholder={t("namePlaceholder")} className={field} aria-invalid={Boolean(errors.name)} />
+          {errors.name ? <span className="mt-2 block text-[13px] text-ink">{errors.name.message}</span> : null}
         </label>
-        <textarea
-          id={`${id}-message`}
-          rows={4}
-          {...register("message")}
-          placeholder={t("messagePlaceholder")}
-          className={cn(inputClass, "resize-none", errors.message && "border-red-400")}
-        />
-        {errors.message && (
-          <div className="mt-1 text-xs text-red-400">{errors.message.message}</div>
-        )}
+        <label className="block">
+          <span className="label text-ink-muted">{t("email")}</span>
+          <input
+            {...register("email")}
+            type="email"
+            autoComplete="email"
+            placeholder={t("emailPlaceholder")}
+            className={field}
+            aria-invalid={Boolean(errors.email)}
+          />
+          {errors.email ? <span className="mt-2 block text-[13px] text-ink">{errors.email.message}</span> : null}
+        </label>
       </div>
-
-      <button type="submit" disabled={isSubmitting} className="button-signal w-full disabled:cursor-not-allowed disabled:opacity-60 md:w-auto">
-        <Send className="mr-2 h-4 w-4" />
-        {isSubmitting ? t("submitting") : t("submit")}
-      </button>
+      <label className="block">
+        <span className="label text-ink-muted">{t("category")}</span>
+        <select {...register("category")} className={field}>
+          {FORM_CATEGORIES.map((category) => (
+            <option key={category} value={category}>
+              {t(`categories.${category}`)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="block">
+        <span className="label text-ink-muted">{t("message")}</span>
+        <textarea
+          {...register("message")}
+          rows={5}
+          placeholder={t("messagePlaceholder")}
+          className={`${field} resize-y`}
+          aria-invalid={Boolean(errors.message)}
+        />
+        {errors.message ? <span className="mt-2 block text-[13px] text-ink">{errors.message.message}</span> : null}
+      </label>
+      <div>
+        <button
+          type="submit"
+          className="inline-flex items-center rounded-full bg-ink px-6 py-3.5 text-[15px] font-medium text-paper transition-colors duration-500 ease-out-expo hover:bg-gold hover:text-ink"
+        >
+          {t("submit")}
+        </button>
+      </div>
     </form>
   );
 }

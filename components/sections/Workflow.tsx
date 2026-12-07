@@ -1,50 +1,29 @@
-"use client";
+import { getTranslations } from "next-intl/server";
+import { Chapter } from "@/components/ui/Chapter";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { useTranslations } from "next-intl";
-import { Factory, FileSignature, FileText, Truck } from "lucide-react";
-
-const steps = [
-  { key: "0", icon: FileText },
-  { key: "1", icon: Factory },
-  { key: "2", icon: FileSignature },
-  { key: "3", icon: Truck },
-] as const;
-
-export function Workflow() {
-  const t = useTranslations("workflow");
-  const reduceMotion = useReducedMotion();
+export async function Workflow() {
+  const t = await getTranslations("process");
+  const steps = t.raw("steps") as { title: string; text: string }[];
 
   return (
-    <section className="surface-light-band border-b border-slate-200 bg-white py-24 text-slate-900 lg:py-32">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <h2 className="mb-4 text-3xl font-semibold tracking-[-0.02em] text-slate-900 lg:text-4xl">{t("title")}</h2>
-          <p className="max-w-2xl text-base text-slate-600">{t("subtitle")}</p>
-        </div>
-
-        <div className="mt-12 grid border-t border-slate-200 md:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, index) => {
-            const Icon = step.icon;
-            return (
-              <motion.article
-                key={step.key}
-                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.35 }}
-                transition={reduceMotion ? { duration: 0.18 } : { type: "spring", stiffness: 240, damping: 28, mass: 0.8, delay: index * 0.04 }}
-                className="group min-h-[290px] border-b border-slate-200 px-1 py-7 md:border-r md:px-6 lg:first:pl-0 lg:last:border-r-0"
-              >
-                <div className="flex items-center justify-between gap-5">
-                  <span className="text-sm font-medium text-zinc-600">{String(index + 1).padStart(2, "0")}</span>
-                  <Icon className="h-5 w-5 text-slate-500 transition-colors duration-200 group-hover:text-sky-600" strokeWidth={1.5} />
-                </div>
-                <h3 className="mt-16 text-xl font-semibold leading-snug text-slate-900">{t(`steps.${step.key}.title`)}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">{t(`steps.${step.key}.description`)}</p>
-              </motion.article>
-            );
-          })}
-        </div>
+    <section id="process" className="bg-paper py-28 md:py-36">
+      <div className="frame">
+        <Chapter index="03" label={t("label")} title={t("title")} />
+        <ol className="relative mt-16 md:mt-24 md:grid md:grid-cols-4 md:gap-10">
+          <span aria-hidden className="pointer-events-none absolute left-0 top-[0.45rem] hidden h-px w-3/4 bg-gold md:block" />
+          {steps.map((step, index) => (
+            <li
+              key={step.title}
+              className="relative border-l border-gold pb-12 pl-6 last:border-transparent md:border-0 md:pb-0 md:pl-0"
+            >
+              <span className="label absolute -left-3 top-0 bg-paper pr-2 text-gold md:static md:inline-block md:pr-3">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="display mt-4 text-[clamp(1.5rem,2.2vw,2.05rem)] md:mt-8">{step.title}</h3>
+              <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-ink-muted">{step.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

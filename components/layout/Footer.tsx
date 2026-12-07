@@ -1,75 +1,59 @@
-import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { Users } from "lucide-react";
-import { CONTACT } from "@/lib/constants";
-import { FooterManagers } from "@/components/layout/FooterManagers";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { SectionLink } from "@/components/ui/SectionLink";
+import { CONTACT, SECTIONS } from "@/lib/constants";
 
-export async function Footer() {
-  const t = await getTranslations("footer");
-  const brand = await getTranslations("brand");
-  const nav = await getTranslations("nav");
+export function Footer() {
+  const t = useTranslations("footer");
+  const nav = useTranslations("nav");
+  const brand = useTranslations("brand");
   const year = new Date().getFullYear();
 
-  const links = [
-    { href: "/", label: nav("home") },
-    { href: "/services", label: nav("services") },
-    { href: "/compliance", label: nav("compliance") },
-    { href: "/contact", label: nav("contact") },
-  ] as const;
-
   return (
-    <footer className="relative overflow-hidden border-t border-slate-800 bg-[var(--color-brand-primary)] text-white">
-      <div className="max-w-7xl relative mx-auto px-6 lg:px-8 py-14">
-        <div className="grid gap-10 md:grid-cols-3">
-          <div>
-            <div className="text-lg font-semibold text-zinc-50">
-              {brand("primary")}
-              <span className="ml-1 font-normal text-zinc-400">{brand("secondary")}</span>
-            </div>
-            <div className="mt-1 text-sm text-zinc-400">{t("tagline")}</div>
-            <div className="mt-3 text-sm text-zinc-500">{brand("legalName")}</div>
-          </div>
-
-          <div>
-            <div className="mb-3 text-sm font-medium text-zinc-500">
-              {t("quickLinks")}
-            </div>
-            <ul className="space-y-2">
-              {links.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-zinc-400 transition hover:text-zinc-200"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <div className="mb-3 text-sm font-medium text-zinc-500">
-              {t("managers")}
-            </div>
-            <FooterManagers />
-            <a
-              href={CONTACT.telegram.community.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 flex items-center gap-2 rounded-xl px-2 py-1.5 text-sm text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-200"
-            >
-              <Users className="h-3.5 w-3.5 shrink-0" aria-hidden />
-              <span>{t("community")}</span>
-            </a>
-          </div>
+    <footer className="relative overflow-hidden bg-ink text-paper">
+      <div className="frame grid gap-12 pb-10 pt-24 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <Image src="/brand/emblem-paper.png" alt="" width={64} height={73} className="h-[72px] w-auto" />
+          <p className="display mt-8 max-w-sm text-3xl leading-tight text-paper/90">{t("tagline")}</p>
         </div>
-
-        <div className="mt-10 border-t border-zinc-800/60 pt-6 text-center">
-          <div className="text-xs text-zinc-600">
-            © {year} {t("company")}. {t("rights")}
-          </div>
+        <nav className="md:col-span-3 md:col-start-7" aria-label="Footer">
+          <ul className="space-y-3">
+            {SECTIONS.map((id) => (
+              <li key={id}>
+                <SectionLink id={id} className="link-underline text-sm text-paper/70 hover:text-paper">
+                  {nav(id)}
+                </SectionLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="space-y-3 text-sm md:col-span-3">
+          <a href={`mailto:${CONTACT.emails.commercial}`} className="link-underline block text-paper/70 hover:text-paper">
+            {CONTACT.emails.commercial}
+          </a>
+          <a href={`mailto:${CONTACT.emails.suppliers}`} className="link-underline block text-paper/70 hover:text-paper">
+            {CONTACT.emails.suppliers}
+          </a>
+          <a href={CONTACT.telegram} target="_blank" rel="noopener noreferrer" className="link-underline block text-gold-light hover:text-paper">
+            Telegram ↗
+          </a>
         </div>
+      </div>
+
+      <div aria-hidden className="frame select-none">
+        <p className="whitespace-nowrap text-center text-[20.5vw] font-light uppercase leading-[0.8] tracking-[0.08em] text-paper/[0.07] min-[1600px]:text-[328px]">
+          {brand("wordmark")}
+        </p>
+      </div>
+
+      <div className="frame flex flex-col gap-3 border-t border-paper/10 py-6 text-paper/50 md:flex-row md:items-center md:justify-between">
+        <p className="label">{brand("names")}</p>
+        <p className="label">
+          © {year} {brand("legal")}. {t("rights")}
+        </p>
+        <SectionLink id="top" className="label text-paper/70 hover:text-gold-light">
+          ↑ {t("top")}
+        </SectionLink>
       </div>
     </footer>
   );

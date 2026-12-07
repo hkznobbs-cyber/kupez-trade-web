@@ -1,67 +1,120 @@
 "use client";
 
-import Image from "next/image";
-import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Building2, Ship } from "lucide-react";
-import { CONTACT } from "@/lib/constants";
+import { useTranslations } from "next-intl";
+import { SplitReveal } from "@/components/ui/SplitReveal";
+import { Clock } from "@/components/ui/Clock";
+import { Arrow } from "@/components/layout/Header";
+import { HeroFilm } from "@/components/sections/HeroFilm";
+import { BASES, CONTACT } from "@/lib/constants";
+import { cn } from "@/lib/utils";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+/** Drawn exchange mark. The ⇄ glyph in the tracked mono label reads as an equals sign. */
+function ExchangeMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 22 14" width="22" height="14" aria-hidden className={cn("inline-block shrink-0 align-[-0.2em]", className)}>
+      <path d="M1 3.5h15.5M13 1l4.8 2.5L13 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M21 10.5H5.5M9 8l-4.8 2.5L9 13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function KickerLine({ text }: { text: string }) {
+  const parts = text.split("⇄");
+  if (parts.length < 2) return <>{text}</>;
+  const before = parts[0].trimEnd();
+  const after = parts.slice(1).join("⇄").trimStart();
+  const breakAt = after.search(/\s/);
+  const place = breakAt === -1 ? after : after.slice(0, breakAt);
+  const rest = breakAt === -1 ? "" : after.slice(breakAt);
+
+  return (
+    <span>
+      <span className="whitespace-nowrap">
+        {before}
+        <span className="sr-only">⇄</span>
+        <ExchangeMark className="mx-1.5 text-gold" />
+        {place}
+      </span>
+      {rest}
+    </span>
+  );
+}
 
 export function Hero() {
   const t = useTranslations("hero");
-  const reduceMotion = useReducedMotion();
+  const reduce = useReducedMotion();
+
+  const fade = (delay: number) => ({
+    initial: { opacity: 0, y: reduce ? 0 : 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 1, ease: EASE, delay },
+  });
 
   return (
-    <section className="surface-dark-band relative overflow-hidden border-b border-slate-200 bg-[var(--color-bg-base)] py-4 text-white sm:py-6 lg:py-8">
-      <div className="mx-auto max-w-[1440px] px-0 sm:px-6 lg:px-8">
-        <motion.figure
-          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={reduceMotion ? { duration: 0.18 } : { type: "spring", stiffness: 240, damping: 28, mass: 0.8 }}
-          className="relative min-h-[600px] overflow-hidden bg-[var(--color-brand-primary)] shadow-2xl shadow-slate-900/20 sm:min-h-[680px] lg:min-h-[720px]"
-        >
-          <Image
-            src="/images/hero-port.jpg"
-            alt={t("imageAlt")}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 58vw"
-            className="object-cover object-center saturate-[0.65]"
+    <section id="top" className="relative">
+      <div className="frame flex min-h-[100svh] flex-col pb-10 pt-[calc(var(--header-h)+1.5rem)]">
+        <motion.div {...fade(0.1)} className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-4">
+          <p className="label flex items-center gap-3">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold" />
+            <KickerLine text={t("kicker")} />
+          </p>
+          <div className="label flex items-center gap-5 text-ink/70">
+            <span>
+              {t("nanjing")} <Clock timeZone={BASES.china.timeZone} className="ml-1 text-ink" />
+            </span>
+            <span aria-hidden className="inline-flex items-center text-gold">
+              <ExchangeMark />
+            </span>
+            <span>
+              {t("moscow")} <Clock timeZone={BASES.russia.timeZone} className="ml-1 text-ink" />
+            </span>
+          </div>
+        </motion.div>
+
+        <div className="flex flex-1 items-center py-10 md:py-14">
+          <SplitReveal
+            as="h1"
+            onMount
+            delay={0.25}
+            stagger={0.07}
+            text={t("title")}
+            className="display hero-title max-w-[14ch] text-[clamp(3.3rem,9.6vw,10.25rem)]"
           />
-          <div className="absolute inset-0 bg-[var(--color-brand-primary)]/25" aria-hidden />
-          <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-brand-primary)] via-transparent to-[var(--color-brand-primary)]/20" aria-hidden />
-          <div className="absolute right-4 top-4 w-[min(250px,calc(100%-2rem))] rounded-lg border border-white/20 bg-[var(--color-brand-primary)] p-4 text-white shadow-xl sm:right-8 sm:top-8 sm:p-5">
-            <div className="flex items-center justify-between gap-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-200">
-              <span>{t("routeLabel")}</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_10px_var(--color-accent-shadow)]" />
-            </div>
-            <div className="mt-3 flex items-center gap-2 text-xs font-medium">
-              <span className="flex items-center gap-1.5"><Building2 className="h-3.5 w-3.5 text-sky-300" />{t("routeFrom")}</span>
-              <span className="h-px flex-1 bg-sky-300/50" />
-              <Ship className="h-3.5 w-3.5 text-sky-300" />
-              <span className="h-px flex-1 bg-sky-300/50" />
-              <span>{t("routeTo")}</span>
-            </div>
-            <p className="mt-2 text-[11px] text-slate-300">{t("routeStatus")}</p>
-          </div>
-          <div className="absolute bottom-24 right-4 h-20 w-28 overflow-hidden rounded-md border border-white/20 shadow-lg sm:bottom-28 sm:right-8 sm:h-24 sm:w-40">
-            <Image src="/images/container-yard.jpg" alt="" fill sizes="144px" className="object-cover saturate-[0.7]" />
-          </div>
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={reduceMotion ? { duration: 0.18 } : { type: "spring", stiffness: 220, damping: 28, mass: 0.8, delay: 0.1 }}
-            className="hero-copy-panel absolute bottom-0 left-0 max-w-2xl p-6 sm:p-8 lg:p-10"
-          >
-            <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-sky-300">{t("eyebrow")}</p>
-            <h1 className="cyrillic-display text-balance text-4xl text-white sm:text-5xl lg:text-6xl">{t("title")}</h1>
-            <p className="mt-4 max-w-xl text-base font-medium leading-relaxed text-slate-200 sm:text-lg">{t("subtitle")}</p>
-            <p className="cyrillic-body mt-3 max-w-xl text-sm text-slate-300 md:text-base">{t("description")}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href={CONTACT.telegram.community.url} target="_blank" rel="noopener noreferrer" className="button-signal group">{t("explore")}<ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} /></a>
-            </div>
+        </div>
+
+        <div className="grid items-end gap-8 md:grid-cols-12">
+          <motion.p {...fade(0.9)} className="max-w-xl text-[17px] leading-relaxed text-ink/75 md:col-span-6 lg:col-span-5">
+            {t("lead")}
+          </motion.p>
+          <motion.div {...fade(1.05)} className="flex flex-wrap items-center gap-3 md:col-span-6 md:justify-end lg:col-span-7">
+            <a
+              href={CONTACT.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-3 rounded-full bg-ink py-4 pl-6 pr-5 text-[15px] font-medium text-paper transition-colors duration-300 hover:bg-gold"
+            >
+              {t("ctaPrimary")}
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-paper/10 transition-transform duration-500 ease-out-expo group-hover:rotate-45">
+                <Arrow />
+              </span>
+            </a>
+            <a href="#services" className="group inline-flex items-center gap-3 rounded-full border border-ink/20 px-6 py-4 text-[15px] font-medium transition-colors duration-300 hover:border-ink">
+              {t("ctaSecondary")}
+              <span className="transition-transform duration-500 ease-out-expo group-hover:translate-y-0.5">↓</span>
+            </a>
           </motion.div>
-          <figcaption className="absolute bottom-0 right-0 hidden border-t border-white/15 bg-[var(--color-brand-primary)] px-5 py-3 text-xs text-slate-300 lg:block">{t("imageCaption")}</figcaption>
-        </motion.figure>
+        </div>
+      </div>
+
+      <HeroFilm alt={t("imageAlt")} />
+      <div className="frame flex flex-wrap items-end justify-between gap-4 py-8 text-ink">
+        <p className="display max-w-md text-3xl italic leading-tight md:text-4xl [&:lang(zh)]:not-italic">{t("caption")}</p>
+        <p className="label text-ink-muted">
+          {BASES.china.coords} → {BASES.russia.coords}
+        </p>
       </div>
     </section>
   );
