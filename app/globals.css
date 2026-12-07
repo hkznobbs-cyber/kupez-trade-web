@@ -11,6 +11,7 @@
   --ink-muted: #6e675b;
   --gold: #a9833f;
   --gold-light: #d1b07a;
+  --duotone-opacity: 0.18;
   --line: rgba(21, 19, 15, 0.14);
   --line-dark: rgba(241, 236, 226, 0.14);
   --gutter: clamp(1.25rem, 3.2vw, 3rem);
@@ -96,7 +97,7 @@
   }
 
   .accent {
-    color: var(--gold);
+    color: var(--gold-light);
     font-style: italic;
   }
 
@@ -119,7 +120,7 @@
     inset: 0;
     background: #b48a45;
     mix-blend-mode: multiply;
-    opacity: 0.38;
+    opacity: var(--duotone-opacity);
     pointer-events: none;
   }
 
