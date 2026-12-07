@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 import { Clock } from "@/components/ui/Clock";
 import { Arrow } from "@/components/layout/Header";
+import { HeroFilm } from "@/components/sections/HeroFilm";
 import { BASES, CONTACT } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -47,13 +46,6 @@ function KickerLine({ text }: { text: string }) {
 export function Hero() {
   const t = useTranslations("hero");
   const reduce = useReducedMotion();
-  const imageRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({ target: imageRef, offset: ["start end", "end start"] });
-  const inset = useTransform(scrollYProgress, [0, 0.45], reduce ? ["0%", "0%"] : ["7%", "0%"]);
-  const clipPath = useTransform(inset, (v) => `inset(0 ${v} 0 ${v})`);
-  const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1.18, 1]);
-  const captionY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["40%", "-40%"]);
 
   const fade = (delay: number) => ({
     initial: { opacity: 0, y: reduce ? 0 : 16 },
@@ -117,19 +109,12 @@ export function Hero() {
         </div>
       </div>
 
-      <div ref={imageRef} className="relative h-[78vh] min-h-[440px] overflow-hidden">
-        <motion.div style={{ clipPath }} className="duotone-wrap absolute inset-0 overflow-hidden">
-          <motion.div style={{ scale }} className="absolute inset-0">
-            <Image src="/images/port.jpg" alt={t("imageAlt")} fill priority sizes="100vw" className="duotone object-cover" />
-          </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
-        </motion.div>
-        <motion.div style={{ y: captionY }} className="frame relative flex h-full items-end pb-10">
-          <div className="flex w-full flex-wrap items-end justify-between gap-4 text-paper">
-            <p className="display max-w-md text-3xl italic leading-tight md:text-4xl [&:lang(zh)]:not-italic">{t("caption")}</p>
-            <p className="label text-paper/70">{BASES.china.coords} → {BASES.russia.coords}</p>
-          </div>
-        </motion.div>
+      <HeroFilm alt={t("imageAlt")} />
+      <div className="frame flex flex-wrap items-end justify-between gap-4 py-8 text-ink">
+        <p className="display max-w-md text-3xl italic leading-tight md:text-4xl [&:lang(zh)]:not-italic">{t("caption")}</p>
+        <p className="label text-ink-muted">
+          {BASES.china.coords} → {BASES.russia.coords}
+        </p>
       </div>
     </section>
   );
