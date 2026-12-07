@@ -43,3 +43,88 @@ export function tokenize(input: string): Token[] {
 export function accentSegments(input: string) {
   return input.split("*").map((text, index) => ({ text, accent: index % 2 === 1 }));
 }
+
+export type Glyph = {
+  text: string;
+  accent: boolean;
+};
+
+export type RevealGroup = {
+  glyphs: Glyph[];
+  /** Keep this group on one line. Used for CJK words and accent phrases. */
+  nowrap: boolean;
+};
+
+const CLAUSE = /[^，。、：；！？]*[，。、：；！？]?/g;
+
+function hanCount(glyphs: Glyph[]) {
+  return glyphs.reduce((n, glyph) => n + (HAN_TEST.test(glyph.text) ? Array.from(glyph.text).length : 0), 0);
+}
+
+function pushLatin(part: string, accent: boolean, groups: RevealGroup[]) {
+  part
+    .split(/(\s+)/)
+    .filter(Boolean)
+    .forEach((chunk) => {
+      if (/^\s+$/.test(chunk)) {
+        const last = groups[groups.length - 1];
+        if (last) last.glyphs.push({ text: chunk, accent: false });
+        return;
+      }
+      groups.push({ glyphs: [{ text: chunk, accent }], nowrap: false });
+    });
+}
+
+/**
+ * Line-break groups for a reveal title.
+ * Chinese breaks only on clause punctuation, and an accent phrase stays intact.
+ * A short word that follows an accent (伙伴 after 一个) stays on the same line.
+ */
+export function revealGroups(input: string): RevealGroup[] {
+  const groups: RevealGroup[] = [];
+
+  input.split("*").forEach((part, index) => {
+    if (!part) return;
+    const accent = index % 2 === 1;
+
+    if (accent && HAN_TEST.test(part)) {
+      groups.push({
+        glyphs: Array.from(part).map((text) => ({ text, accent: true })),
+        nowrap: true,
+      });
+      return;
+    }
+
+    if (!HAN_TEST.test(part)) {
+      pushLatin(part, accent, groups);
+      return;
+    }
+
+    for (const clause of part.match(CLAUSE) ?? []) {
+      if (!clause) continue;
+      if (!HAN_TEST.test(clause)) {
+        pushLatin(clause, false, groups);
+        continue;
+      }
+      groups.push({
+        glyphs: Array.from(clause).map((text) => ({ text, accent: false })),
+        nowrap: true,
+      });
+    }
+  });
+
+  const merged: RevealGroup[] = [];
+  for (let i = 0; i < groups.length; i++) {
+    const group = groups[i];
+    const next = groups[i + 1];
+    const accentHan = group.nowrap && group.glyphs.every((glyph) => glyph.accent && HAN_TEST.test(glyph.text));
+    if (accentHan && next?.nowrap && hanCount(next.glyphs) > 0 && hanCount(next.glyphs) <= 3) {
+      merged.push({ glyphs: [...group.glyphs, ...next.glyphs], nowrap: true });
+      i += 1;
+      continue;
+    }
+    merged.push(group);
+  }
+
+  return merged;
+}

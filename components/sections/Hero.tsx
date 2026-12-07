@@ -8,8 +8,41 @@ import { SplitReveal } from "@/components/ui/SplitReveal";
 import { Clock } from "@/components/ui/Clock";
 import { Arrow } from "@/components/layout/Header";
 import { BASES, CONTACT } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+
+/** Drawn exchange mark. The ⇄ glyph in the tracked mono label reads as an equals sign. */
+function ExchangeMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 22 14" width="22" height="14" aria-hidden className={cn("inline-block shrink-0 align-[-0.2em]", className)}>
+      <path d="M1 3.5h15.5M13 1l4.8 2.5L13 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M21 10.5H5.5M9 8l-4.8 2.5L9 13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function KickerLine({ text }: { text: string }) {
+  const parts = text.split("⇄");
+  if (parts.length < 2) return <>{text}</>;
+  const before = parts[0].trimEnd();
+  const after = parts.slice(1).join("⇄").trimStart();
+  const breakAt = after.search(/\s/);
+  const place = breakAt === -1 ? after : after.slice(0, breakAt);
+  const rest = breakAt === -1 ? "" : after.slice(breakAt);
+
+  return (
+    <span>
+      <span className="whitespace-nowrap">
+        {before}
+        <span className="sr-only">⇄</span>
+        <ExchangeMark className="mx-1.5 text-gold" />
+        {place}
+      </span>
+      {rest}
+    </span>
+  );
+}
 
 export function Hero() {
   const t = useTranslations("hero");
@@ -34,14 +67,14 @@ export function Hero() {
         <motion.div {...fade(0.1)} className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-4">
           <p className="label flex items-center gap-3">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold" />
-            {t("kicker")}
+            <KickerLine text={t("kicker")} />
           </p>
           <div className="label flex items-center gap-5 text-ink/70">
             <span>
               {t("nanjing")} <Clock timeZone={BASES.china.timeZone} className="ml-1 text-ink" />
             </span>
-            <span aria-hidden className="text-gold">
-              ⇄
+            <span aria-hidden className="inline-flex items-center text-gold">
+              <ExchangeMark />
             </span>
             <span>
               {t("moscow")} <Clock timeZone={BASES.russia.timeZone} className="ml-1 text-ink" />

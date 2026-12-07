@@ -5,6 +5,7 @@
 :root {
   --paper: #f1ece2;
   --paper-deep: #e7e0d2;
+  --sheet: #f8f5ef;
   --ink: #15130f;
   --ink-soft: #24211b;
   --ink-muted: #6e675b;
@@ -54,6 +55,13 @@
   /* Chinese has no true italic — use colour only */
   :lang(zh) em {
     font-style: normal;
+  }
+
+  /* Break Chinese on punctuation, not inside a compound. */
+  :lang(zh) {
+    word-break: keep-all;
+    line-break: strict;
+    overflow-wrap: break-word;
   }
 }
 

@@ -8,7 +8,7 @@ const config: Config = {
         paper: {
           DEFAULT: "#f1ece2",
           deep: "#e7e0d2",
-          sheet: "#f8f5ef",
+          sheet: "var(--sheet)",
         },
         ink: {
           DEFAULT: "#15130f",
