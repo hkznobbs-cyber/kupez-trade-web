@@ -1,64 +1,83 @@
-"use client";
-
-import { useTranslations } from "next-intl";
-import { Mail, Users } from "lucide-react";
-import { ContactForm } from "@/components/sections/ContactForm";
-import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { Chapter } from "@/components/ui/Chapter";
+import { CopyButton } from "@/components/ui/CopyButton";
+import { Arrow } from "@/components/layout/Header";
 import { CONTACT } from "@/lib/constants";
 
-const emailChannels = [
-  { key: "commercial" as const, email: CONTACT.emails.commercial.email },
-  { key: "suppliers" as const, email: CONTACT.emails.suppliers.email },
-  { key: "press" as const, email: CONTACT.emails.press.email },
-];
+function Channel({
+  title,
+  sub,
+  email,
+  copy,
+  copied,
+  edge,
+}: {
+  title: string;
+  sub: string;
+  email: string;
+  copy: string;
+  copied: string;
+  edge?: boolean;
+}) {
+  return (
+    <div className={edge ? "border-t border-gold py-8 md:border-l md:border-t-0 md:px-8 md:py-10" : "py-8 md:py-10 md:pr-8"}>
+      <p className="label text-ink-muted">{sub}</p>
+      <h3 className="display mt-3 text-[clamp(1.6rem,2.4vw,2.15rem)]">{title}</h3>
+      <a href={`mailto:${email}`} className="link-underline mt-5 inline-block text-[15px]">
+        {email}
+      </a>
+      <div className="mt-4">
+        <CopyButton value={email} label={copy} copiedLabel={copied} />
+      </div>
+    </div>
+  );
+}
 
-export function ContactManagersSection() {
-  const t = useTranslations("contactManagers");
+export async function ContactManagersSection() {
+  const t = await getTranslations("contact");
 
   return (
-    <section className="surface-dark-band relative overflow-hidden bg-[var(--color-brand-primary)] py-24 text-white lg:py-32" id="contact-managers">
-      <div className="max-w-7xl relative mx-auto px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="mb-4 block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">{t("community.title")}</span>
-          <h2 className="mb-4 text-3xl font-semibold tracking-tight text-zinc-50 lg:text-4xl">{t("title")}</h2>
-          <p className="max-w-2xl text-base text-zinc-400">{t("subtitle")}</p>
-        </div>
-
-        <div className="mt-12 grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-          <div className="border-t border-zinc-800/80">
-            {emailChannels.map(({ key, email }) => (
-              <div key={key} className="group grid gap-4 border-b border-zinc-800/80 py-6 sm:grid-cols-[1fr_auto] sm:items-center">
-                <div className="flex gap-4">
-                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" strokeWidth={1.5} />
-                  <div>
-                    <h3 className="text-sm font-semibold text-zinc-100">{t(`channels.${key}.title`)}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-500">{t(`channels.${key}.description`)}</p>
-                  </div>
-                </div>
-                <CopyEmailButton email={email} label={email} copiedLabel={t("copied")} className="justify-self-start text-xs text-zinc-300 hover:!text-emerald-400 sm:justify-self-end" />
-              </div>
-            ))}
-
+    <section id="contact" className="bg-paper-sheet py-28 md:py-36">
+      <div className="frame">
+        <Chapter index="05" label={t("label")} title={t("title")} lead={t("lead")} />
+        <p className="label mt-8 text-ink-muted">{t("hours")}</p>
+        <div className="mt-12 grid border-t border-gold md:grid-cols-3">
+          <Channel
+            title={t("channels.commercial.title")}
+            sub={t("channels.commercial.sub")}
+            email={CONTACT.emails.commercial}
+            copy={t("copy")}
+            copied={t("copied")}
+          />
+          <Channel
+            edge
+            title={t("channels.suppliers.title")}
+            sub={t("channels.suppliers.sub")}
+            email={CONTACT.emails.suppliers}
+            copy={t("copy")}
+            copied={t("copied")}
+          />
+          <div className="border-t border-gold py-8 md:border-l md:border-t-0 md:px-8 md:py-10">
+            <p className="label text-ink-muted">{t("channels.community.sub")}</p>
+            <h3 className="display mt-3 text-[clamp(1.6rem,2.4vw,2.15rem)]">{t("channels.community.title")}</h3>
             <a
-              href={CONTACT.telegram.community.url}
+              href={CONTACT.telegram}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-4 border-b border-zinc-800/80 py-6 text-zinc-300 transition-colors hover:text-emerald-400"
+              className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-gold"
             >
-              <span className="flex items-center gap-4">
-                <Users className="h-5 w-5 text-emerald-400" strokeWidth={1.5} />
-                <span className="text-sm font-semibold">{t("community.title")}</span>
-              </span>
-              <span className="text-xs">{t("community.action")}</span>
+              <span className="link-underline">{t("channels.community.action")}</span>
+              <Arrow />
             </a>
           </div>
-
-          <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-6 backdrop-blur-md transition-all duration-200 hover:border-zinc-700/80 hover:bg-zinc-900/60 sm:p-8 lg:p-10">
-            <h3 className="text-2xl font-semibold tracking-tight text-zinc-50">{t("formTitle")}</h3>
-            <p className="mb-7 mt-2 text-sm leading-relaxed text-zinc-400">{t("formSubtitle")}</p>
-            <ContactForm id="home-contact-form" />
-          </div>
         </div>
+        <p className="mt-12">
+          <Link href="/contact" className="inline-flex items-center gap-3 text-[15px] font-medium">
+            <span className="link-underline">{t("form.title")}</span>
+            <Arrow />
+          </Link>
+        </p>
       </div>
     </section>
   );

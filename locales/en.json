@@ -1,348 +1,309 @@
 {
-  "metadata": {
-    "title": "Kupez Trade - China Market Advisory & Supply Chain Agency",
-    "description": "China market consulting, supplier factory audits, Russia OOO B2B settlement with 20% NDS invoices, EAC and OTTS compliant customs, and end-to-end logistics."
+  "meta": {
+    "title": "Kupez Trade — sourcing, audits and compliant supply from China",
+    "description": "Factory sourcing and audits in China, settlement through a Russian OOO with 20% VAT invoices, EAC certification, customs clearance and logistics to your warehouse."
   },
   "brand": {
-    "primary": "Kupez",
-    "secondary": "Trade",
-    "legalName": "Kupez Trade"
+    "name": "Kupez Trade",
+    "wordmark": "KUPEZ",
+    "legal": "OOO «Kupets Trade»",
+    "names": "Kupez Trade · ООО «Купец Трейд» · 库佩兹商贸"
   },
   "nav": {
-    "home": "Home",
     "services": "Services",
-    "compliance": "Compliance",
-    "contact": "Contact"
+    "risks": "Risks",
+    "process": "Process",
+    "bases": "Bases",
+    "contact": "Contact",
+    "telegram": "Telegram",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language"
   },
   "hero": {
-    "eyebrow": "Kupez Trade",
-    "title": "Making China accessible for every business",
-    "subtitle": "Optimizing China for your business",
-    "description": "We help businesses find reliable factories in China, verify suppliers, arrange compliant imports, and make transparent B2B payments.",
-    "cta": "Message us on Telegram",
-    "explore": "Message us on Telegram",
-    "imageAlt": "Shipping containers and cargo operations at a seaport",
-    "imageCaption": "China to Russia supply chain operations",
-    "routeLabel": "Trade route",
-    "routeFrom": "Moscow",
-    "routeTo": "China",
-    "routeStatus": "Maritime hub · monitored",
-    "signals": {
-      "audit": "Supplier verification",
-      "customs": "Compliant customs",
-      "nds": "20% VAT deductible"
-    }
+    "kicker": "China ⇄ Russia supply partner",
+    "title": "Making *China* accessible for every business",
+    "lead": "We find reliable factories, verify suppliers, sign the contract through our Russian company and bring the goods to your warehouse — legally, with every document in place.",
+    "ctaPrimary": "Message us on Telegram",
+    "ctaSecondary": "Explore services",
+    "scroll": "Scroll",
+    "caption": "From the factory floor to your warehouse",
+    "imageAlt": "Container terminal with cranes and stacked shipping containers",
+    "nanjing": "Nanjing",
+    "moscow": "Moscow"
   },
-  "workflow": {
-    "title": "4-step cooperation workflow",
-    "subtitle": "From inquiry to compliant delivery and VAT invoicing",
-    "stepLabel": "Step {num}",
-    "steps": {
-      "0": {
-        "title": "Inquiry and consultation",
-        "description": "You describe your needs - we consult on the China market, product selection, and sourcing strategy."
+  "marquee": [
+    "Factory sourcing",
+    "Supplier audits",
+    "Quality control",
+    "Russian OOO contract",
+    "20% VAT invoices",
+    "EAC · GOST · OTTS",
+    "Sea · Rail · Road"
+  ],
+  "intro": {
+    "label": "About",
+    "statement": "We are a merchant house for a new era: our team in Nanjing§ walks factory floors, while our company in Moscow§ signs your contract in rubles. Everything in between — checks, paperwork, freight — is on us.",
+    "stats": [
+      {
+        "value": "2",
+        "label": "operational bases — Nanjing and Moscow"
       },
-      "1": {
-        "title": "Audit and verification",
-        "description": "Our China team conducts on-site checks: legal entity, production capacity, and supplier reputation."
+      {
+        "value": "24h",
+        "label": "to reply to any request"
       },
-      "2": {
-        "title": "Contract with Russian OOO",
-        "description": "Your company signs a B2B contract with our Russian OOO - ruble settlement, full legal protection."
+      {
+        "value": "20%",
+        "label": "VAT on our invoices, ready for deduction"
       },
-      "3": {
-        "title": "Compliant delivery and VAT",
-        "description": "Legal customs clearance, delivery to your warehouse, and invoices with 20% VAT."
+      {
+        "value": "3",
+        "label": "modes of transport — sea, rail, road"
+      }
+    ]
+  },
+  "services": {
+    "label": "Services",
+    "title": "Five jobs. *One* partner.",
+    "lead": "Take a single service or the whole chain. Every stage ends with a document you can rely on.",
+    "cta": "Discuss your case",
+    "items": [
+      {
+        "key": "sourcing",
+        "title": "Sourcing & market advisory",
+        "text": "Market analysis, factory search, negotiations and specifications built around your business in Russia.",
+        "points": [
+          "Procurement strategy and competitor review",
+          "Shortlist of verified factories",
+          "Technical specs and requirement documents",
+          "Samples and pilot batch support"
+        ]
+      },
+      {
+        "key": "audit",
+        "title": "Supplier audit & quality control",
+        "text": "We check the legal entity, licences, litigation history and reputation, visit the production site and match the batch to the reference sample before loading.",
+        "points": [
+          "Registration check in China's company registry",
+          "Litigation and financial risk review",
+          "On-site production inspection",
+          "Report with a clear go / no-go recommendation"
+        ]
+      },
+      {
+        "key": "settlement",
+        "title": "Settlement via a Russian OOO",
+        "text": "Your contract is with OOO «Kupets Trade»: ruble payments and invoices with 20% VAT — no cross-border transfers, no grey schemes.",
+        "points": [
+          "B2B contract between your company and our OOO",
+          "Invoice with 20% VAT, deductible",
+          "Ruble payments, 100% cashless",
+          "TORG-12, acts and a complete document trail"
+        ]
+      },
+      {
+        "key": "customs",
+        "title": "Customs & EAC certification",
+        "text": "White customs clearance: HS classification, duty calculation and EAC, GOST and OTTS certification with full permits.",
+        "points": [
+          "Duty and customs value calculation",
+          "EAC declarations and certificates, GOST, OTTS",
+          "EAEU permit documents",
+          "Representation at the customs post"
+        ]
+      },
+      {
+        "key": "logistics",
+        "title": "China — Russia logistics",
+        "text": "Sea, rail and road — from a warehouse in China to your warehouse in Russia.",
+        "points": [
+          "Flexible Incoterms",
+          "Consolidation and storage in China",
+          "Cargo insurance and packaging control",
+          "Door delivery to your warehouse"
+        ]
+      }
+    ],
+    "visuals": {
+      "sourcing": {
+        "title": "Factory shortlist",
+        "rows": [
+          "Factory A",
+          "Factory B",
+          "Factory C"
+        ],
+        "ok": "Verified",
+        "no": "Declined"
+      },
+      "audit": {
+        "title": "Inspection report",
+        "rows": [
+          "Business licence",
+          "Production capacity",
+          "Reference sample",
+          "Pre-loading check"
+        ],
+        "result": "Passed"
+      },
+      "settlement": {
+        "title": "Invoice",
+        "rows": [
+          "Goods",
+          "VAT 20%",
+          "Total, RUB"
+        ],
+        "stamp": "OOO"
+      },
+      "customs": {
+        "title": "Declaration of conformity",
+        "sub": "Eurasian Economic Union"
+      },
+      "logistics": {
+        "from": "Nanjing",
+        "to": "Moscow",
+        "modes": [
+          "Sea",
+          "Rail",
+          "Road"
+        ]
       }
     }
   },
-  "riskSolution": {
-    "eyebrow": "Control at every stage",
-    "title": "How we protect your business",
-    "subtitle": "We remove four China sourcing risks: verify counterparties, control quality, secure payments, and clear goods compliantly.",
+  "risks": {
+    "label": "Risks",
+    "title": "Four risks we take *off the table*",
     "riskLabel": "Risk",
-    "solutionLabel": "Solution",
-    "items": {
-      "factories": {
-        "title": "Fake factories",
-        "problem": "You risk overpaying intermediaries or losing an advance when there is no real production behind the storefront.",
-        "solutionTitle": "Audit and verification",
-        "solution": "On-site factory verification in China with a legal SAIC review.",
-        "visual": {
-          "status": "Verified",
-          "registry": "SAIC registry"
-        }
+    "solutionLabel": "Our answer",
+    "items": [
+      {
+        "risk": "Fake factories",
+        "problem": "You overpay resellers or lose an advance when there is no real production behind the storefront.",
+        "solution": "Audit and verification",
+        "text": "On-site factory checks in China and a legal review in the company registry."
       },
-      "quality": {
-        "title": "Defective goods",
-        "problem": "Goods may differ from the sample when production and loading happen without independent control.",
-        "solutionTitle": "Quality control",
-        "solution": "Production inspection and reference-sample matching before loading.",
-        "visual": {
-          "sample": "Reference sample",
-          "production": "Production",
-          "loading": "Loading",
-          "status": "Inspection passed"
-        }
+      {
+        "risk": "Defective goods",
+        "problem": "Goods drift from the sample when production and loading happen without independent control.",
+        "solution": "Quality control",
+        "text": "Production inspection and reference-sample matching before loading."
       },
-      "payments": {
-        "title": "Stalled payments",
-        "problem": "Blocked transactions, FX exposure, and complex direct transfers can stall a purchase.",
-        "solutionTitle": "Settlement through a Russian OOO",
-        "solution": "Direct contract with our Russian legal entity, ruble payments, and 100% cashless settlement.",
-        "visual": {
-          "contract": "OOO contract",
-          "nds": "20% VAT deductible",
-          "payment": "Ruble B2B settlement",
-          "entity": "Kupets Trade",
-          "approved": "Approved"
-        }
+      {
+        "risk": "Stalled payments",
+        "problem": "Blocked transactions, FX exposure and complex direct transfers stall the purchase.",
+        "solution": "Settlement through a Russian OOO",
+        "text": "A direct contract with our Russian entity, ruble payments, 100% cashless."
       },
-      "customs": {
-        "title": "Customs seizure",
-        "problem": "Grey delivery creates fines, delays, and missing documents for your business.",
-        "solutionTitle": "100% compliant customs",
-        "solution": "EAC and OTTS certification with complete customs clearance.",
-        "visual": {
-          "certificate": "Certificate of conformity",
-          "documents": "EAC · OTTS · full clearance",
-          "status": "Release approved"
-        }
+      {
+        "risk": "Customs seizure",
+        "problem": "Grey delivery means fines, delays and missing documents for your business.",
+        "solution": "100% compliant customs",
+        "text": "EAC and OTTS certification with complete customs clearance."
       }
-    }
+    ]
   },
-  "coreServices": {
-    "eyebrow": "Services",
-    "title": "Four Core Services",
-    "subtitle": "Consulting, verification, Russia OOO B2B settlement, and compliant customs",
-    "request": "Discuss your case",
-    "expand": "View details",
-    "collapse": "Collapse",
-    "visuals": { "consulting": "Field audit", "logistics": "Warehouse logistics" },
-    "details": {
-      "consulting": "A closed-door working session: product brief, factory criteria, and the next decision-ready step.",
-      "legal": "A clear view of cost, VAT, lead times, and the control points that keep a cross-border deal on track.",
-      "customs": "A Russian-language document pack: contract, VAT invoice, customs declaration, and conformity evidence.",
-      "logistics": "We coordinate receiving, storage, and dispatch so the shipment reaches your warehouse without surprises."
+  "process": {
+    "label": "Process",
+    "title": "From request to warehouse in *four* steps",
+    "steps": [
+      {
+        "title": "Request & consultation",
+        "text": "You describe the task — we advise on the China market, product selection and sourcing strategy."
+      },
+      {
+        "title": "Audit & verification",
+        "text": "Our China team visits the site: legal entity, production capacity and supplier reputation."
+      },
+      {
+        "title": "Contract with our OOO",
+        "text": "Your company signs a B2B contract with our Russian OOO — ruble settlement, full legal protection."
+      },
+      {
+        "title": "Delivery & VAT invoice",
+        "text": "Compliant customs clearance, delivery to your warehouse and an invoice with 20% VAT."
+      }
+    ]
+  },
+  "bases": {
+    "label": "Bases",
+    "title": "Two shores of *one* chain",
+    "lead": "Field operations in China and a legal entity in Russia — one accountable partner at both ends of the route.",
+    "localTime": "Local time",
+    "china": {
+      "city": "Nanjing",
+      "country": "China · Jiangsu",
+      "role": "Field operations",
+      "text": "Our team in China audits factories, inspects production and consolidates cargo.",
+      "points": [
+        "On-site audits and production inspection",
+        "Supplier due diligence on the ground",
+        "Quality control and warehousing in China",
+        "Direct contact with source factories"
+      ]
     },
-    "items": {
-      "consulting": {
-        "title": "China Market Consulting & Product Selection",
-        "description": "Market analysis, factory sourcing, and procurement strategy tailored to your Russia business."
-      },
-      "legal": {
-        "title": "Russia OOO B2B Settlement & 20% VAT",
-        "description": "B2B contracts with our Russian OOO, ruble payments, and VAT invoices - mitigating FX and tax risks."
-      },
-      "customs": {
-        "title": "EAC/OTTS-Compliant Customs Clearance",
-        "description": "Legal customs clearance, EAC/OTTS certification, and full permit documentation."
-      },
-      "logistics": {
-        "title": "End-to-End Supply Chain Logistics",
-        "description": "Multimodal China → Russia transport, warehousing, and door-to-door delivery."
-      }
+    "russia": {
+      "city": "Moscow",
+      "country": "Russia",
+      "role": "OOO «Kupets Trade»",
+      "text": "A registered Russian company that acts as importer and your contract counterparty.",
+      "points": [
+        "Publicly registered in EGRUL",
+        "Corporate account in a Russian bank",
+        "Contracts and invoices with 20% VAT",
+        "Professional accounting and tax reporting"
+      ]
     }
   },
-  "contactManagers": {
-    "title": "Contact",
-    "subtitle": "Choose the right channel - we respond within 24 hours",
+  "quote": {
+    "text": "Every shipment starts with *real* control.",
+    "imageAlt": "Container ship at sea"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Tell us what you need to *bring in*",
+    "lead": "We reply within 24 hours. Telegram is the fastest way to reach us.",
+    "telegram": "Message us on Telegram",
+    "hours": "Mon–Fri · 09:00–19:00 MSK",
+    "copy": "Copy",
+    "copied": "Copied",
     "channels": {
       "commercial": {
-        "title": "Commercial inquiries (Russia & CIS)",
-        "description": "Procurement, contracts, customs and VAT"
+        "title": "Purchasing & contracts",
+        "sub": "Russia & CIS"
       },
       "suppliers": {
-        "title": "Supplier operations (China)",
-        "description": "Factory sourcing, audit and on-site verification"
+        "title": "Suppliers & factories",
+        "sub": "China"
       },
-      "press": {
-        "title": "Press & media",
-        "description": "Interviews, partnerships and brand collaboration"
+      "community": {
+        "title": "Telegram community",
+        "sub": "News and cases",
+        "action": "Join"
       }
     },
-    "community": {
-      "title": "Telegram community",
-      "action": "Join"
-    },
-    "formTitle": "Free consultation",
-    "formSubtitle": "Describe your needs - we will contact you within 24 hours",
-    "copied": "Copied!"
-  },
-  "servicesPage": {
-    "title": "Our services",
-    "subtitle": "Consulting, supplier verification, and China-to-Russia supply chain support",
-    "details": {
-      "eyebrow": "Depth of support",
-      "title": "One system for the full supply chain",
-      "subtitle": "After the risk review, specialists in sourcing, documentation, certification, and logistics take the shipment forward."
-    },
-    "supplierVerification": {
-      "title": "Supplier authenticity and fraud screening",
-      "description": "Share your Chinese supplier details - we verify legal entity, licenses, litigation history, and reputation to protect against fraud.",
-      "features": {
-        "0": "Registration check in China's corporate registry",
-        "1": "Litigation and financial risk analysis",
-        "2": "On-site production inspection when needed",
-        "3": "Report with recommendation: proceed or decline"
+    "form": {
+      "title": "Free consultation",
+      "name": "Name or company",
+      "namePlaceholder": "Example LLC",
+      "email": "Email",
+      "emailPlaceholder": "you@company.com",
+      "category": "Topic",
+      "categories": {
+        "consulting": "Sourcing & consultation",
+        "supplierVerification": "Supplier audit",
+        "customsNds": "Customs & VAT"
       },
-      "cta": "Request supplier verification"
-    },
-    "items": {
-      "consulting": {
-        "title": "Market consulting and factory matching",
-        "description": "Market analysis, factory sourcing, negotiations, and specifications tailored to your Russia business.",
-        "features": {
-          "0": "Procurement strategy and competitor analysis",
-          "1": "Shortlist of verified factories",
-          "2": "Technical specs and requirement documents",
-          "3": "Sample and pilot batch support"
-        }
-      },
-      "legal": {
-        "title": "Legal and tax security with 20% VAT",
-        "description": "Settlement via OOO «Kupets Trade» - a registered Russian entity with full accounting and tax documentation.",
-        "features": {
-          "0": "B2B contract between your company and our OOO",
-          "1": "Invoices with 20% VAT - deductible",
-          "2": "Ruble payments, compliant FX control",
-          "3": "Acts, waybills, and full document flow"
-        }
-      },
-      "customs": {
-        "title": "Customs clearance and EAC certification",
-        "description": "Compliant customs: HS classification, EAC, GOST, and OTTS certification with full permits.",
-        "features": {
-          "0": "Duty calculation and customs value optimization",
-          "1": "Full EAC, GOST, and OTTS certification package",
-          "2": "EAEU permit documents",
-          "3": "Customs post representation"
-        }
-      },
-      "logistics": {
-        "title": "China-Russia integrated logistics",
-        "description": "Sea, rail, and road - from China warehouse to your destination in Russia.",
-        "features": {
-          "0": "Flexible Incoterms",
-          "1": "Consolidation and warehousing in China",
-          "2": "Cargo insurance and packaging control",
-          "3": "Delivery to client warehouse in Russia"
-        }
+      "message": "What do you need?",
+      "messagePlaceholder": "Product, volume, timeline, supplier details if any",
+      "submit": "Send request",
+      "success": "Your mail app is opening — just press send.",
+      "subjectBrand": "Kupez Trade",
+      "errors": {
+        "name": "Please enter your name or company",
+        "email": "Please enter a valid email",
+        "message": "Please describe your request"
       }
     },
-    "graphics": {
-      "supplierVerification": {
-        "badge": "Verified",
-        "risk": "0 risk",
-        "authentic": "100% authentic"
-      },
-      "consulting": {
-        "nodeCn": "China",
-        "nodeFactory": "Factory A",
-        "nodeAlt": "Factory B",
-        "nodeTop": "Top match",
-        "matchScore": "92%"
-      },
-      "legal": {
-        "ndsTitle": "VAT deductible",
-        "ndsSubtitle": "accepted for deduction",
-        "line1": "B2B contract",
-        "line2": "Tax invoice",
-        "stampShort": "Kupets",
-        "stampHover": "OOO «Kupets Trade» - contract approved"
-      },
-      "customs": {
-        "passTitle": "Customs clearance",
-        "passHover": "Compliant process · complete document trail"
-      },
-      "logistics": {
-        "nodeWarehouseCn": "CN warehouse",
-        "nodeBorder": "Customs",
-        "nodeWarehouseRu": "RU warehouse",
-        "modeSea": "Sea",
-        "modeRail": "Rail",
-        "modeRoad": "Road",
-        "modes": "Multimodal delivery"
-      }
-    }
-  },
-  "compliancePage": {
-    "title": "Compliance & Team",
-    "subtitle": "Dual operational base: Nanjing (China) + Moscow (Russia OOO) - full trust for Russian buyers",
-    "chinaHQ": {
-      "title": "Nanjing HQ - Field Operations",
-      "description": "Our China team conducts on-site factory audits, quality inspections, and supply chain operations.",
-      "points": {
-        "0": "On-site audit and production inspection",
-        "1": "Supplier due diligence on the ground",
-        "2": "Quality control and China warehouse logistics",
-        "3": "Direct contact with source factories"
-      }
-    },
-    "russiaOOO": {
-      "title": "OOO «Kupets Trade» - Russian Legal Entity",
-      "description": "Registered Russian OOO acts as importer and B2B contract counterparty with your company.",
-      "points": {
-        "0": "Public registration in EGRUL",
-        "1": "Corporate bank account in Russia",
-        "2": "B2B contracts and invoices with 20% NDS",
-        "3": "Professional accounting and tax reporting"
-      }
-    },
-    "eac": {
-      "title": "EAC / OTTS Certification Process",
-      "description": "Step-by-step EAEU compliance documentation.",
-      "steps": {
-        "0": "Product classification and certification scheme",
-        "1": "Sampling and laboratory testing",
-        "2": "EAC declaration / certificate issuance",
-        "3": "Marking and registry registration"
-      }
-    },
-    "nds": {
-      "title": "NDS Invoices - Legal Tax Chain",
-      "description": "Full expense recognition for your Russian company via B2B settlement with our OOO.",
-      "points": {
-        "0": "B2B contract: your company ↔ OOO «Kupets Trade»",
-        "1": "Invoice with 20% NDS - deductible",
-        "2": "TORG-12, acceptance certificates",
-        "3": "Traceability: contract → payment → customs → delivery"
-      }
-    },
-    "flow": {
-      "eyebrow": "Full cycle",
-      "separator": "→",
-      "steps": {
-        "china": "Nanjing audit",
-        "eac": "EAC and OTTS",
-        "customs": "Compliant customs",
-        "b2b": "Russian OOO contract",
-        "nds": "VAT 20%"
-      }
-    }
-  },
-  "contactPage": {
-    "title": "Contact Us",
-    "subtitle": "Choose a channel - we respond within 24 hours",
-    "channels": {
-      "commercial": {
-        "title": "Commercial inquiries (Russia & CIS)",
-        "description": "Procurement, contracts, customs and VAT"
-      },
-      "suppliers": {
-        "title": "Supplier operations (China)",
-        "description": "Factory sourcing, audit and on-site verification"
-      },
-      "press": {
-        "title": "Press & media",
-        "description": "Interviews, partnerships and brand collaboration"
-      }
-    },
-    "community": {
-      "title": "Telegram community",
-      "action": "Join"
-    },
-    "copied": "Copied!",
     "offices": {
       "title": "Operational Bases",
       "china": {
@@ -353,65 +314,45 @@
         "label": "Russia - OOO «Kupets Trade» (Moscow)",
         "address": "Moscow - address on request"
       }
-    },
-    "formTitle": "Free consultation",
-    "formSubtitle": "Fill in the form - we respond within 24 hours"
+    }
   },
-  "form": {
-    "name": "Name / Company",
-    "namePlaceholder": "Example LLC or John Smith",
-    "email": "Email",
-    "emailPlaceholder": "your@company.com",
-    "category": "Topic",
-    "categoryPlaceholder": "Select topic",
-    "categories": {
-      "consulting": "Consultation and factory search",
-      "supplierVerification": "Supplier audit",
-      "customsNds": "Customs and VAT questions",
-      "press": "Press and collaboration"
+  "compliance": {
+    "title": "Compliance & Team",
+    "lead": "Dual operational base: Nanjing (China) + Moscow (Russia OOO) - full trust for Russian buyers",
+    "eac": {
+      "title": "EAC / OTTS Certification Process",
+      "description": "Step-by-step EAEU compliance documentation.",
+      "steps": [
+        "Product classification and certification scheme",
+        "Sampling and laboratory testing",
+        "EAC declaration / certificate issuance",
+        "Marking and registry registration"
+      ]
     },
-    "message": "Describe your needs",
-    "messagePlaceholder": "Product, volume, timeline, supplier details (if any)",
-    "submit": "Submit Inquiry",
-    "submitting": "Submitting",
-    "success": "Inquiry sent. We will contact you shortly.",
-    "mailSubjectBrand": "Kupez Trade",
-    "errors": {
-      "nameRequired": "Please enter your name or company",
-      "emailInvalid": "Please enter a valid email",
-      "messageRequired": "Please describe your inquiry",
-      "categoryRequired": "Please select an inquiry type"
+    "nds": {
+      "title": "NDS Invoices - Legal Tax Chain",
+      "description": "Full expense recognition for your Russian company via B2B settlement with our OOO.",
+      "points": [
+        "B2B contract: your company ↔ OOO «Kupets Trade»",
+        "Invoice with 20% NDS - deductible",
+        "TORG-12, acceptance certificates",
+        "Traceability: contract → payment → customs → delivery"
+      ]
+    },
+    "flow": {
+      "label": "Full cycle",
+      "steps": [
+        "Nanjing audit",
+        "EAC and OTTS",
+        "Compliant customs",
+        "Russian OOO contract",
+        "VAT 20%"
+      ]
     }
   },
   "footer": {
-    "company": "Kupez Trade",
-    "tagline": "Making China accessible for every business",
-    "rights": "All rights reserved",
-    "managers": "Contact",
-    "channels": {
-      "commercial": "Commercial inquiries",
-      "suppliers": "Suppliers in China",
-      "press": "Press & media"
-    },
-    "community": "Telegram community",
-    "quickLinks": "Navigation",
-    "copied": "Copied!"
-  },
-  "floatingCta": {
-    "consultation": "Message us on Telegram"
-  },
-  "common": {
-    "learnMore": "Learn more",
-    "contactUs": "Contact us",
-    "getConsultation": "Get consultation"
-  },
-  "sceneGallery": {
-    "eyebrow": "In the field",
-    "title": "Every shipment starts with real control",
-    "subtitle": "See the environments where we verify production and build the logistics chain.",
-    "items": {
-      "factory": { "title": "Production and inspection", "caption": "On-site factory verification in China", "alt": "Production line and cargo equipment" },
-      "yard": { "title": "Port and loading", "caption": "Document control before dispatch", "alt": "Container terminal at a seaport" }
-    }
+    "tagline": "Making China accessible for every business.",
+    "rights": "All rights reserved.",
+    "top": "Back to top"
   }
 }

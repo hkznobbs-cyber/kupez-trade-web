@@ -1,110 +1,41 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  darkMode: ["class"],
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}"],
   theme: {
-    container: {
-      center: true,
-      padding: "1rem",
-      screens: {
-        "2xl": "1280px",
-      },
-    },
     extend: {
       colors: {
-        // Legacy utility names resolve to the single site token system.
-        white: "var(--color-surface)",
-        black: "var(--color-brand-primary)",
-        slate: {
-          50: "var(--color-bg-base)",
-          100: "var(--color-surface-hover)",
-          200: "var(--color-border)",
-          300: "var(--color-border-hover)",
-          400: "var(--color-text-muted)",
-          500: "var(--color-text-muted)",
-          600: "var(--color-text-body)",
-          700: "var(--color-text-body)",
-          800: "var(--color-brand-primary)",
-          900: "var(--color-text-primary)",
-          950: "var(--color-brand-primary)",
+        paper: {
+          DEFAULT: "#f1ece2",
+          deep: "#e7e0d2",
+          sheet: "#f8f5ef",
         },
-        zinc: {
-          50: "var(--color-text-inverse)",
-          100: "var(--color-text-inverse)",
-          200: "var(--color-text-inverse)",
-          300: "var(--color-text-muted)",
-          400: "var(--color-text-muted)",
-          500: "var(--color-text-muted)",
-          600: "var(--color-text-body)",
-          700: "var(--color-border-hover)",
-          800: "var(--color-border)",
-          900: "var(--color-surface-hover)",
-          950: "var(--color-brand-primary)",
+        ink: {
+          DEFAULT: "#15130f",
+          soft: "#24211b",
+          muted: "#6e675b",
         },
-        sky: {
-          100: "color-mix(in srgb, var(--color-brand-accent) 12%, var(--color-surface))",
-          200: "color-mix(in srgb, var(--color-brand-accent) 24%, var(--color-surface))",
-          300: "color-mix(in srgb, var(--color-brand-accent) 42%, var(--color-surface))",
-          400: "var(--color-brand-accent)",
-          500: "var(--color-brand-accent)",
-          600: "var(--color-brand-accent)",
-          700: "var(--color-brand-accent-hover)",
-          900: "var(--color-brand-accent-hover)",
-        },
-        emerald: {
-          100: "color-mix(in srgb, var(--color-brand-accent) 12%, var(--color-surface))",
-          200: "color-mix(in srgb, var(--color-brand-accent) 24%, var(--color-surface))",
-          300: "color-mix(in srgb, var(--color-brand-accent) 42%, var(--color-surface))",
-          400: "var(--color-brand-accent)",
-          500: "var(--color-brand-accent)",
-          600: "var(--color-brand-accent-hover)",
-        },
-        graphite: {
-          950: "var(--color-brand-primary)",
-          900: "var(--color-surface-hover)",
-          850: "var(--color-border-hover)",
-          800: "var(--color-border)",
-        },
-        signal: {
-          DEFAULT: "var(--color-brand-accent)",
-          bright: "var(--color-brand-accent)",
-          muted: "var(--color-brand-accent-hover)",
-        },
-        ocean: {
-          deep: "var(--color-brand-primary)",
-          surface: "var(--color-surface-hover)",
-          muted: "var(--color-border)",
-        },
-        studio: {
-          white: "var(--color-surface)",
-          ink: "var(--color-text-primary)",
-        },
-        accent: {
-          gold: "var(--color-brand-accent)",
-          amber: "var(--color-brand-accent-hover)",
-        },
-        "navy-deep": "var(--color-brand-primary)",
         gold: {
-          DEFAULT: "var(--color-brand-accent)",
-          muted: "var(--color-brand-accent-hover)",
+          DEFAULT: "#a9833f",
+          light: "#d1b07a",
         },
-        "surface-light": "var(--color-surface)",
-        "surface-muted": "var(--color-surface-hover)",
-      },
-      transitionTimingFunction: {
-        enterprise: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Noto Serif", "serif"],
+        song: ["Songti SC", "var(--font-song)", "Noto Serif SC", "serif"],
+        sans: ["var(--font-sans)", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "PingFang SC", "ui-monospace", "monospace"],
+      },
+      transitionTimingFunction: {
+        "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "in-out-quart": "cubic-bezier(0.76, 0, 0.24, 1)",
+      },
+      maxWidth: {
+        frame: "1600px",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [],
 };
 
 export default config;
